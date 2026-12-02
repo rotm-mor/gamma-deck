@@ -247,6 +247,37 @@ window.DECK = [
     "place": "גני התערוכה "
   },
   {
+    "id": "lucid",
+    "hidden": false,
+    "en": "Experience Design",
+    "he": [
+      "חוויה אינטרקטיבית",
+      "תערוכת Lucid Dream"
+    ],
+    "lx": 62,
+    "side": "r",
+    "mode": "hug",
+    "ar": 1.78,
+    "project": "Lucid Dreams",
+    "year": 2025,
+    "body": "מיצג אינטרקטיבי בתערוכת Lucid Dream ביפו, \nמערה בתוך עולם תת קרקעי, המגיבה לתנועה ומאפשרת לצופה לקחת חלק בתערוכה. ",
+    "source": {
+      "driveId": "1WoZeWGhWkl20eiCUrcWR_zxVbdJKxcZ4",
+      "name": "20250426_160252.mp4",
+      "type": "video",
+      "rotate": 0,
+      "start": 0,
+      "length": 12
+    },
+    "kind": "event",
+    "place": "יפו העתיקה",
+    "media": {
+      "type": "video",
+      "src": "media/lucid.mp4",
+      "poster": "media/lucid.jpg"
+    }
+  },
+  {
     "id": "wedding",
     "hidden": false,
     "kind": "event",
@@ -274,6 +305,148 @@ window.DECK = [
       "type": "video",
       "src": "media/wedding.mp4",
       "poster": "media/wedding.jpg"
+    }
+  },
+  {
+    "id": "soho",
+    "hidden": false,
+    "en": "Sound × Image",
+    "he": [
+      "צליל",
+      "ותמונה"
+    ],
+    "lx": 50,
+    "side": "r",
+    "mode": "hug",
+    "ar": 0.75,
+    "project": "Soho House",
+    "year": 2026,
+    "media": {
+      "type": "video",
+      "src": "media/soho.mp4",
+      "poster": "media/soho.jpg"
+    },
+    "body": "תדר שהופך לצורה. דפוסי קימטיקה שנולדים ישירות מהסאונד.",
+    "source": {
+      "path": "_NotPartys/Soho House/20260522_022651.mp4",
+      "rotate": 0
+    }
+  },
+  {
+    "id": "teder",
+    "hidden": false,
+    "en": "Projection Mapping",
+    "he": [
+      "מיפוי אדריכלי",
+      "Summit Conference "
+    ],
+    "lx": 50,
+    "side": "r",
+    "mode": "far",
+    "ar": 0.75,
+    "project": "תדר",
+    "year": 2025,
+    "body": "אירוע סאמיט שהתקיים בתדר, מיפוי, יצירת תוכן, ובניית קונספט בעזרת Projection Mapping ",
+    "source": {
+      "driveId": "1Ll3_qLtBQX_4iKU61vGoBhYEY1YRebJB",
+      "name": "20250507_230753.mp4",
+      "type": "video",
+      "rotate": 0,
+      "start": 0,
+      "length": 12
+    },
+    "kind": "event",
+    "place": "תדר",
+    "media": {
+      "type": "video",
+      "src": "media/teder.mp4",
+      "poster": "media/teder.jpg"
+    }
+  },
+  {
+    "id": "kipa",
+    "hidden": false,
+    "kind": "event",
+    "client": "Kippa ",
+    "he": [
+      "חוויה אימרסיבית",
+      "מיפוי 360 על מבנה כיפתי"
+    ],
+    "year": 2026,
+    "lx": 50,
+    "side": "l",
+    "mode": "hug",
+    "ar": 0.75,
+    "media": {
+      "type": "video",
+      "src": "media/kipa.mp4",
+      "poster": "media/kipa.jpg"
+    },
+    "source": {
+      "path": "_NotPartys/Kipa Dome/20260705_214837.mp4",
+      "rotate": 0
+    },
+    "body": "בעזרת ריבוי מקרנים, מיפוי 360 לחוויה עוטפת ייחודית."
+  },
+  {
+    "id": "kesem",
+    "hidden": false,
+    "en": "Live Show",
+    "he": [
+      "",
+      "מופע אימרסיבי "
+    ],
+    "lx": 38,
+    "side": "l",
+    "mode": "hug",
+    "ar": 0.75,
+    "project": "Kesem",
+    "year": 2026,
+    "body": "מופע ויזואלי אימרסיבי, הקרנה על חדר במלואו - כולל רצפה, הכולל מופע ריקוד וסאונד ייחודי שנכתב במיוחד. ",
+    "source": {
+      "driveId": "1yvaoD0PES3Oh19AhtbCMulQ7HCBZ94My",
+      "name": "20260428_113208.mp4",
+      "type": "video",
+      "rotate": 0,
+      "start": 0,
+      "length": 4
+    },
+    "kind": "event",
+    "client": "עיריית ירושלים ",
+    "place": "ירושלים",
+    "media": {
+      "type": "video",
+      "src": "media/kesem.mp4",
+      "poster": "media/kesem.jpg"
+    }
+  },
+  {
+    "id": "matana",
+    "hidden": false,
+    "en": "",
+    "he": [
+      "מיפוי אורגני",
+      "מיפוי הרים אבסטרקטי"
+    ],
+    "lx": 50,
+    "side": "r",
+    "mode": "far",
+    "ar": 0.75,
+    "project": "",
+    "year": 2025,
+    "body": "מיפוי בעזרת מקרנים, רכס הרים באירוע יוקרתי במדבר, תוכן אבסטרקטי העוטף את האירוע ומעניק תחושה ייחודית וחוויה בלתי נשכחת.",
+    "source": {
+      "driveId": "1mAOoVcj1AgXp5vphZBma9pvMh1SMIAa6",
+      "name": "20251226_210333.jpg",
+      "type": "image",
+      "rotate": 0,
+      "start": 0,
+      "length": 0
+    },
+    "media": {
+      "type": "video",
+      "src": "media/matana.mp4",
+      "poster": "media/matana.jpg"
     }
   },
   {
@@ -348,62 +521,6 @@ window.DECK = [
     "source": null
   },
   {
-    "id": "teder",
-    "hidden": false,
-    "en": "Projection Mapping",
-    "he": [
-      "מיפוי אדריכלי",
-      "Summit Conference "
-    ],
-    "lx": 50,
-    "side": "r",
-    "mode": "far",
-    "ar": 0.75,
-    "project": "תדר",
-    "year": 2025,
-    "body": "אירוע סאמיט שהתקיים בתדר, מיפוי, יצירת תוכן, ובניית קונספט בעזרת Projection Mapping ",
-    "source": {
-      "driveId": "1Ll3_qLtBQX_4iKU61vGoBhYEY1YRebJB",
-      "name": "20250507_230753.mp4",
-      "type": "video",
-      "rotate": 0,
-      "start": 0,
-      "length": 12
-    },
-    "kind": "event",
-    "place": "תדר",
-    "media": {
-      "type": "video",
-      "src": "media/teder.mp4",
-      "poster": "media/teder.jpg"
-    }
-  },
-  {
-    "id": "kipa",
-    "hidden": false,
-    "kind": "event",
-    "client": "Kippa ",
-    "he": [
-      "חוויה אימרסיבית",
-      "מיפוי 360 על מבנה כיפתי"
-    ],
-    "year": 2026,
-    "lx": 50,
-    "side": "l",
-    "mode": "hug",
-    "ar": 0.75,
-    "media": {
-      "type": "video",
-      "src": "media/kipa.mp4",
-      "poster": "media/kipa.jpg"
-    },
-    "source": {
-      "path": "_NotPartys/Kipa Dome/20260705_214837.mp4",
-      "rotate": 0
-    },
-    "body": "בעזרת ריבוי מקרנים, מיפוי 360 לחוויה עוטפת ייחודית."
-  },
-  {
     "id": "station15",
     "hidden": true,
     "en": "Generative AI Film",
@@ -416,123 +533,6 @@ window.DECK = [
     "mode": "hug",
     "ar": 1,
     "body": "תהליכי AI בבימוי מלא, מהתסריט ועד הפריים הסופי."
-  },
-  {
-    "id": "matana",
-    "hidden": false,
-    "en": "",
-    "he": [
-      "מיפוי אורגני",
-      "מיפוי הרים אבסטרקטי"
-    ],
-    "lx": 50,
-    "side": "r",
-    "mode": "far",
-    "ar": 0.75,
-    "project": "",
-    "year": 2025,
-    "body": "מיפוי בעזרת מקרנים, רכס הרים באירוע יוקרתי במדבר, תוכן אבסטרקטי העוטף את האירוע ומעניק תחושה ייחודית וחוויה בלתי נשכחת.",
-    "source": {
-      "driveId": "1mAOoVcj1AgXp5vphZBma9pvMh1SMIAa6",
-      "name": "20251226_210333.jpg",
-      "type": "image",
-      "rotate": 0,
-      "start": 0,
-      "length": 0
-    },
-    "media": {
-      "type": "video",
-      "src": "media/matana.mp4",
-      "poster": "media/matana.jpg"
-    }
-  },
-  {
-    "id": "kesem",
-    "hidden": false,
-    "en": "Live Show",
-    "he": [
-      "",
-      "מופע אימרסיבי "
-    ],
-    "lx": 38,
-    "side": "l",
-    "mode": "hug",
-    "ar": 0.75,
-    "project": "Kesem",
-    "year": 2026,
-    "body": "מופע ויזואלי אימרסיבי, הקרנה על חדר במלואו - כולל רצפה, הכולל מופע ריקוד וסאונד ייחודי שנכתב במיוחד. ",
-    "source": {
-      "driveId": "1yvaoD0PES3Oh19AhtbCMulQ7HCBZ94My",
-      "name": "20260428_113208.mp4",
-      "type": "video",
-      "rotate": 0,
-      "start": 0,
-      "length": 4
-    },
-    "kind": "event",
-    "client": "עיריית ירושלים ",
-    "place": "ירושלים",
-    "media": {
-      "type": "video",
-      "src": "media/kesem.mp4",
-      "poster": "media/kesem.jpg"
-    }
-  },
-  {
-    "id": "lucid",
-    "hidden": false,
-    "en": "Experience Design",
-    "he": [
-      "חוויה אינטרקטיבית",
-      "תערוכת Lucid Dream"
-    ],
-    "lx": 62,
-    "side": "r",
-    "mode": "hug",
-    "ar": 1.78,
-    "project": "Lucid Dreams",
-    "year": 2025,
-    "body": "מיצג אינטרקטיבי בתערוכת Lucid Dream ביפו, \nמערה בתוך עולם תת קרקעי, המגיבה לתנועה ומאפשרת לצופה לקחת חלק בתערוכה. ",
-    "source": {
-      "driveId": "1WoZeWGhWkl20eiCUrcWR_zxVbdJKxcZ4",
-      "name": "20250426_160252.mp4",
-      "type": "video",
-      "rotate": 0,
-      "start": 0,
-      "length": 12
-    },
-    "kind": "event",
-    "place": "יפו העתיקה",
-    "media": {
-      "type": "video",
-      "src": "media/lucid.mp4",
-      "poster": "media/lucid.jpg"
-    }
-  },
-  {
-    "id": "soho",
-    "hidden": false,
-    "en": "Sound × Image",
-    "he": [
-      "צליל",
-      "ותמונה"
-    ],
-    "lx": 50,
-    "side": "r",
-    "mode": "hug",
-    "ar": 0.75,
-    "project": "Soho House",
-    "year": 2026,
-    "media": {
-      "type": "video",
-      "src": "media/soho.mp4",
-      "poster": "media/soho.jpg"
-    },
-    "body": "תדר שהופך לצורה. דפוסי קימטיקה שנולדים ישירות מהסאונד.",
-    "source": {
-      "path": "_NotPartys/Soho House/20260522_022651.mp4",
-      "rotate": 0
-    }
   },
   {
     "id": "station21",
