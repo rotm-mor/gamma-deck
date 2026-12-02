@@ -1,0 +1,3 @@
+editor/.cache/
+editor/*.PRIVATE.*
+__pycache__/

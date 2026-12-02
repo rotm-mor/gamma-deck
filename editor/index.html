@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMMA.LABS · עורך</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ec; --panel:#fbfaf7; --line:#e2ded5; --ink:#161614; --mute:#7c7870; --acc:#5b4bff; --acc-soft:#ebe8ff;
+  --ok:#1f8a4c; --bad:#c2372f; --r:10px;
+  font-family:Heebo, Geist, system-ui, sans-serif; color:var(--ink); background:var(--bg);
+}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:56px 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 14px}
+button:hover{border-color:#c9c4b8}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.primary:hover{background:#000}
+button.ghost{background:none;border-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+label{display:block;font-size:12px;color:var(--mute);margin:0 0 5px}
+
+header{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+header .brand{font-family:Geist;font-weight:500;letter-spacing:.04em}
+header .brand b{font-weight:600}
+header .status{margin-inline-start:auto;font-size:13px;color:var(--mute)}
+header .status.ok{color:var(--ok)} header .status.bad{color:var(--bad)}
+
+main{display:grid;grid-template-columns:300px 1fr;min-height:0}
+#list{border-inline-end:1px solid var(--line);overflow:auto;padding:12px;background:var(--panel)}
+#list .item{display:grid;grid-template-columns:20px 22px 56px 1fr auto;align-items:center;gap:10px;padding:8px;border-radius:var(--r);cursor:pointer;border:1px solid transparent}
+#list .item:hover{background:#f1efe9}
+#list .item.on{background:var(--acc-soft);border-color:#d6d0ff}
+#list .item.hidden .th,#list .item.hidden .tt{opacity:.38}
+#list .num{font-family:Geist;font-size:12px;color:var(--mute);text-align:center}
+#list .th{width:56px;height:40px;border-radius:6px;background:#e7e3da center/cover no-repeat}
+#list .tt{font-size:14px;line-height:1.25;overflow:hidden}
+#list .tt small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .eye{border:none;background:none;padding:4px;color:var(--mute);font-size:15px}
+#list .eye.off{color:#c9c4b8}
+#list .add{width:100%;margin-top:8px;border-style:dashed}
+#list .grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--mute);font-size:18px;line-height:1;text-align:center;padding:10px 0;letter-spacing:-3px}
+#list .item.drag{position:relative;z-index:2;background:#fff;border-color:#d6d0ff;box-shadow:0 8px 22px rgba(0,0,0,.16);cursor:grabbing}
+body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+
+#edit{overflow:auto;padding:24px 32px 80px}
+#edit .wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:grid;gap:14px;margin-bottom:14px}
+.row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:2fr 1fr 1fr}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.head h1{margin:0;font-size:22px;font-weight:500}
+.head .n{font-family:Geist;color:var(--mute);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0;padding:6px 14px;background:#fff}
+.seg button.on{background:var(--ink);color:#fff}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:14px;margin-inline-start:auto}
+.switch i{width:38px;height:22px;border-radius:20px;background:#d5d0c5;position:relative;transition:.2s}
+.switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on i{background:var(--ok)}
+.switch.on i::after{inset-inline-start:19px}
+
+.mediabox{position:sticky;top:0}
+.stage{position:relative;background:#1b1a18;border-radius:12px;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/5}
+.stage video,.stage img{max-width:100%;max-height:100%;display:block;transition:transform .25s}
+.stage .empty{color:#8b877e;font-size:14px;text-align:center;padding:20px}
+.stage .busy{position:absolute;inset:0;background:rgba(20,20,18,.72);color:#fff;display:none;place-items:center;font-size:14px;text-align:center}
+.stage .busy.on{display:grid}
+.spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tools{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.tools .rot{font-size:18px;padding:5px 11px}
+.tools .deg{font-family:Geist;font-size:13px;color:var(--mute);min-width:34px;text-align:center}
+.src{font-size:12px;color:var(--mute);margin-top:10px;word-break:break-all;direction:ltr;text-align:left}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:13px;color:var(--mute);padding:6px 0}
+.danger{color:var(--bad);border-color:#efcfcc;background:#fff}
+
+/* picker */
+#picker{position:fixed;inset:0;background:rgba(22,22,20,.55);display:none;z-index:10}
+#picker.on{display:block}
+#picker .box{position:absolute;inset:28px;background:var(--panel);border-radius:16px;display:grid;grid-template-columns:270px 1fr 400px;grid-template-rows:56px 1fr;overflow:hidden}
+#picker .top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+#picker .crumbs{display:flex;gap:4px;flex-wrap:wrap;font-size:14px;direction:ltr}
+#picker .crumbs a{color:var(--acc);cursor:pointer;text-decoration:none}
+#picker .crumbs span{color:var(--mute)}
+#picker .close{margin-inline-start:auto}
+#folders{border-inline-end:1px solid var(--line);overflow:auto;padding:10px}
+#folders input{margin-bottom:8px}
+#folders .f{padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px;direction:ltr;text-align:left;display:flex;gap:8px;align-items:center}
+#folders .f:hover{background:#efece5}
+#folders .f::before{content:"📁";font-size:13px}
+#folders .up::before{content:"↩"}
+#grid{overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content}
+#grid .t{cursor:pointer;border-radius:10px;overflow:hidden;background:#fff;border:2px solid transparent}
+#grid .t.on{border-color:var(--acc)}
+#grid .t .im{height:0;padding-top:100%;background:#1b1a18 center/contain no-repeat}
+#grid .t .nm{font-size:11px;padding:5px 7px;direction:ltr;text-align:left;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .t .badge{float:right;font-family:Geist}
+#grid .none{color:var(--mute);font-size:14px;padding:20px}
+#pv{border-inline-start:1px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#pv .stage{aspect-ratio:auto;height:52vh}
+#pv .stage video,#pv .stage img{max-height:52vh}
+#pv .hint{font-size:13px;color:var(--mute);line-height:1.5}
+#pv .go{width:100%;padding:11px}
+@media (max-width:1180px){
+  #edit .wrap{grid-template-columns:1fr}
+  .mediabox{position:static;order:-1}
+  .stage{aspect-ratio:16/10}
+  #picker .box{grid-template-columns:200px 1fr;grid-template-rows:56px 1fr 46%}
+  #pv{grid-column:1/-1;border-inline-start:none;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap}
+  #pv .stage{height:100%;flex:1 1 300px}
+}
+@media (max-width:760px){ main{grid-template-columns:200px 1fr} .row.three,.row.two{grid-template-columns:1fr} }
+</style>
+<style>
+.stage iframe{width:100%;height:100%;border:0;display:block;transition:transform .25s;background:#000}
+.pending{position:absolute;top:10px;inset-inline-start:10px;background:#fff3cd;color:#6b5200;font-size:12px;padding:4px 9px;border-radius:20px;z-index:2}
+#setup{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;z-index:20}
+#setup.on{display:grid}
+#setup .card{width:min(520px,92vw)}
+#setup h2{margin:0 0 6px;font-weight:500}
+#setup p{color:var(--mute);font-size:14px;line-height:1.6;margin:0 0 16px}
+#grid .t .im{background-size:cover}
+#pv .stage{background:#000}
+.dirty #btnPublish{box-shadow:0 0 0 3px #ffd84d}
+.back{display:none}
+@media (max-width:700px){
+  body{grid-template-rows:auto 1fr}
+  header{flex-wrap:wrap;padding:8px 12px;gap:8px}
+  header .brand{font-size:14px}
+  header .status{order:5;flex-basis:100%;margin:0;font-size:12px}
+  header button{padding:6px 10px;font-size:13px}
+  #btnSite{margin-inline-start:auto}
+  main{display:block;overflow:hidden;position:relative}
+  #list{position:absolute;inset:0;border:none;padding:8px}
+  #list .item{grid-template-columns:26px 22px 64px 1fr auto;padding:10px 6px}
+  #list .th{width:64px;height:46px}
+  #edit{position:absolute;inset:0;padding:12px 12px 60px;transform:translateX(-100%);transition:transform .25s;background:var(--bg)}
+  body.m-edit #edit{transform:none}
+  body.m-edit #list{visibility:hidden}
+  #edit .wrap{grid-template-columns:1fr;gap:14px}
+  .mediabox{position:static;order:-1}
+  .stage{aspect-ratio:4/3}
+  .row.two,.row.three{grid-template-columns:1fr}
+  .head{flex-wrap:wrap;gap:8px}
+  .switch{margin-inline-start:0}
+  .back{display:inline-flex;width:100%;justify-content:center;margin-bottom:10px}
+  input,select,textarea{font-size:16px}
+  #picker .box{inset:0;border-radius:0;display:flex;flex-direction:column}
+  #picker .top{flex:0 0 auto;min-height:52px;flex-wrap:wrap;padding:8px 12px}
+  #folders{flex:0 0 auto;max-height:34vh;border:none;border-bottom:1px solid var(--line)}
+  #grid{flex:1 1 auto;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}
+  #grid .t .nm{font-size:10px}
+  #pv{display:none}
+  #picker.pv-open #pv{display:flex;position:absolute;inset:0;background:var(--panel);z-index:3;border:none;padding:12px;flex-direction:column}
+  #picker.pv-open #pv .stage{height:auto;flex:1 1 auto;aspect-ratio:auto;min-height:40vh}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GAMMA<b>.LABS</b> · עורך המצגת</div>
+  <div class="status" id="status"></div>
+  <button id="btnSite">צפה באתר ↗</button>
+  <button class="primary" id="btnPublish">שמור ופרסם</button>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section id="edit"></section>
+</main>
+
+<div id="picker">
+  <div class="box">
+    <div class="top">
+      <strong>בחירה מהדרייב</strong>
+      <div class="crumbs" id="crumbs"></div>
+      <button class="close" id="pkClose">סגור ✕</button>
+    </div>
+    <div id="folders"></div>
+    <div id="grid"></div>
+    <div id="pv"></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SITE = new URL('../', location.href).href;
+const BRIDGE = 'https://script.google.com/macros/s/AKfycbzJk_3_shw6WZ_YB0Q6ifWN1RvMhU8s_fXExFSJ24vySuQEKb6C_y_eKrxB4VFFG-7dqw/exec';
+const driveThumb = (id, w = 400) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const drivePreview = id => `https://drive.google.com/file/d/${id}/preview`;
+const choice = s => `${s.driveId}|${(+s.rotate || 0) % 360}|${+s.start || 0}|${+s.length || 12}`;
+
+/* ---------- connection ---------- */
+async function call(action, params = {}, body){
+  const u = new URL(BRIDGE);
+  u.searchParams.set('action', action);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  const r = await fetch(u, body ? {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)} : undefined);
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+
+let S = [], LIVE = {}, cur = 0, dirty = false, BASE = null;   // BASE: the deck in Drive as this window last loaded or saved it
+function status(msg, cls = ''){ const el = $('#status'); el.textContent = msg; el.className = 'status ' + cls; }
+function touch(){ dirty = true; document.body.classList.add('dirty'); status('יש שינויים שלא פורסמו'); }
+addEventListener('beforeunload', e => { if (dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+async function liveDeck(){
+  const t = await (await fetch(SITE + 'content.js?t=' + Date.now(), {cache:'no-store'})).text();
+  return JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1));
+}
+
+/* ---------- media of a station: the built file if it matches the choice, else the Drive original ---------- */
+function mediaState(s){
+  const live = LIVE[s.id] && LIVE[s.id].media;
+  if (s.source && s.source.driveId){
+    if (live && live.from === choice(s.source)) return {kind:'built', m:live};
+    return {kind:'pending', src:s.source};
+  }
+  const m = s.media || live;
+  return m ? {kind:'built', m} : {kind:'none'};
+}
+function thumbOf(s){
+  const st = mediaState(s);
+  if (st.kind === 'built') return SITE + (st.m.poster || st.m.src);
+  if (st.kind === 'pending') return driveThumb(st.src.driveId, 200);
+  return '';
+}
+
+/* ---------- list ---------- */
+function title(s){ return (s.he || []).filter(Boolean).join(' ') || 'ללא כותרת'; }
+function subtitle(s){ return s.kind === 'event' ? (s.client || 'אירוע') : (s.en || 'יכולת'); }
+function renderList(){
+  let n = 0;
+  $('#list').innerHTML = S.map((s, i) => {
+    const num = s.hidden ? '–' : String(++n).padStart(2, '0'), th = thumbOf(s);
+    return `<div class="item ${i === cur ? 'on' : ''} ${s.hidden ? 'hidden' : ''}" data-i="${i}">
+      <span class="grip" title="גרור כדי לשנות את הסדר" aria-label="גרור כדי לשנות את הסדר">⋮⋮</span><span class="num">${num}</span><span class="th" style="${th ? `background-image:url('${th}')` : ''}"></span>
+      <span class="tt">${esc(title(s))}<small>${esc(subtitle(s))}</small></span>
+      <button class="eye ${s.hidden ? 'off' : ''}" data-eye="${i}" title="${s.hidden ? 'מוסתר – לחץ להציג' : 'מוצג – לחץ להסתיר'}">${s.hidden ? '◌' : '●'}</button>
+    </div>`;
+  }).join('') + `<button class="add" id="addSt">+ תחנה חדשה</button>`;
+}
+$('#list').addEventListener('click', e => {
+  if (e.target.closest('.grip')) return;
+  const eye = e.target.closest('[data-eye]');
+  if (eye){ const s = S[+eye.dataset.eye]; s.hidden = !s.hidden; touch(); renderAll(); return; }
+  if (e.target.id === 'addSt'){
+    S.splice(cur + 1, 0, {id:'st' + Date.now().toString(36), hidden:false, kind:'event', client:'', he:['', ''], place:'', year:new Date().getFullYear(), lx:50, side:'r', mode:'hug', ar:.75});
+    cur++; touch(); renderAll(); return;
+  }
+  const it = e.target.closest('.item'); if (it){ cur = +it.dataset.i; renderAll(); document.body.classList.add('m-edit'); $('#edit').scrollTop = 0; }
+});
+
+/* ---------- drag a station by its grip to change the order (mouse and touch) ---------- */
+let drag = null;
+$('#list').addEventListener('pointerdown', e => {
+  const g = e.target.closest('.grip'); if (!g) return;
+  e.preventDefault();
+  const it = g.closest('.item');
+  drag = {it, moved:false};
+  it.classList.add('drag'); document.body.classList.add('dragging');
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  e.preventDefault();
+  const list = $('#list');
+  let before = null;
+  for (const x of list.querySelectorAll('.item')){
+    if (x === drag.it) continue;
+    const r = x.getBoundingClientRect();
+    if (e.clientY < r.top + r.height / 2){ before = x; break; }
+  }
+  const target = before || $('#addSt');
+  if (target !== drag.it.nextElementSibling){ list.insertBefore(drag.it, target); drag.moved = true; }
+  const lr = list.getBoundingClientRect();   // scroll the list while dragging near its edges
+  if (e.clientY < lr.top + 48) list.scrollTop -= 14; else if (e.clientY > lr.bottom - 48) list.scrollTop += 14;
+}, {passive:false});
+function endDrag(){
+  if (!drag) return;
+  const order = [...$('#list').querySelectorAll('.item')].map(x => +x.dataset.i);
+  const sel = S[cur] && S[cur].id;
+  if (drag.moved && order.some((v, k) => v !== k)){
+    S = order.map(i => S[i]);
+    cur = Math.max(0, S.findIndex(s => s.id === sel));
+    touch();
+  }
+  drag = null; document.body.classList.remove('dragging');
+  renderAll();
+}
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
+
+/* ---------- station editor ---------- */
+function field(label, key, val, type = 'text', extra = ''){
+  return `<div><label>${label}</label><input data-k="${key}" type="${type}" value="${esc(val)}" ${extra}></div>`;
+}
+function stageHtml(s){
+  const st = mediaState(s);
+  if (st.kind === 'built') return st.m.type === 'video'
+    ? `<video src="${SITE + st.m.src}" poster="${SITE + (st.m.poster || '')}" muted loop autoplay playsinline></video>`
+    : `<img src="${SITE + st.m.src}" alt="">`;
+  if (st.kind === 'pending') return `<span class="pending">יעובד ויעלה לאתר אחרי פרסום</span>
+    <iframe src="${drivePreview(st.src.driveId)}" allow="autoplay" style="transform:rotate(${+st.src.rotate || 0}deg)"></iframe>`;
+  return `<div class="empty">אין מדיה לתחנה הזאת<br>בחר תמונה או סרטון מהדרייב</div>`;
+}
+function renderEdit(){
+  const s = S[cur];
+  if (!s){ $('#edit').innerHTML = ''; return; }
+  const ev = s.kind === 'event', src = s.source && s.source.driveId ? s.source : null;
+  $('#edit').innerHTML = `<button class="back" id="back">→ כל התחנות</button><div class="wrap">
+    <div>
+      <div class="head">
+        <span class="n">${s.hidden ? 'מוסתר' : 'תחנה ' + String(S.filter((x, j) => !x.hidden && j <= cur).length).padStart(2, '0')}</span>
+        <div class="seg"><button data-kind="event" class="${ev ? 'on' : ''}">אירוע</button><button data-kind="cap" class="${ev ? '' : 'on'}">יכולת</button></div>
+        <span class="switch ${s.hidden ? '' : 'on'}" id="vis"><i></i>${s.hidden ? 'לא מוצג באתר' : 'מוצג באתר'}</span>
+      </div>
+      <div class="card">
+        <div class="row two">${field('כותרת – שורה דקה', 'he0', s.he?.[0])}${field('כותרת – שורה עבה', 'he1', s.he?.[1])}</div>
+        ${ev
+          ? `<div class="row three">${field('לקוח', 'client', s.client)}${field('מקום', 'place', s.place)}${field('שנה', 'year', s.year, 'number')}</div>`
+          : `<div class="row two">${field('כותרת באנגלית', 'en', s.en, 'text', 'dir="ltr"')}${field('פרויקט', 'project', s.project)}</div>
+             <div class="row two">${field('לקוח', 'client', s.client)}${field('שנה', 'year', s.year, 'number')}</div>`}
+        <div class="row"><div><label>תיאור</label><textarea data-k="body">${esc(s.body)}</textarea></div></div>
+        <details><summary>פריסה בעמוד</summary>
+          <div class="row three" style="margin-top:8px">
+            <div><label>צד הטקסט</label><select data-k="side"><option value="r" ${s.side === 'r' ? 'selected' : ''}>ימין</option><option value="l" ${s.side === 'l' ? 'selected' : ''}>שמאל</option></select></div>
+            <div><label>מרחק</label><select data-k="mode"><option value="hug" ${s.mode === 'hug' ? 'selected' : ''}>צמוד לקו</option><option value="far" ${s.mode === 'far' ? 'selected' : ''}>רחוק</option></select></div>
+            <div><label>יחס מסגרת</label><select data-k="ar">${[[.75,'לאורך 3:4'],[1,'ריבוע'],[1.33,'4:3'],[1.6,'רחב 16:10'],[1.78,'רחב 16:9']].map(([v,l]) => `<option value="${v}" ${+s.ar === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+          </div>
+          <div class="row"><div><label>מיקום הקו: ${s.lx}%</label><input data-k="lx" type="range" min="30" max="70" step="1" value="${s.lx}"></div></div>
+        </details>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button data-move="-1" ${cur === 0 ? 'disabled' : ''}>↑ הזז למעלה</button>
+        <button data-move="1" ${cur === S.length - 1 ? 'disabled' : ''}>↓ הזז למטה</button>
+        <button class="danger" id="del" style="margin-inline-start:auto">מחק תחנה</button>
+      </div>
+    </div>
+    <div class="mediabox">
+      <div class="card">
+        <div class="stage" id="stage">${stageHtml(s)}</div>
+        <div class="tools">
+          <button class="primary" id="pick">בחר מהדרייב</button>
+          <button class="rot" data-rot="-90" title="סובב שמאלה" ${src ? '' : 'disabled'}>↺</button>
+          <span class="deg">${src ? (+src.rotate || 0) : 0}°</span>
+          <button class="rot" data-rot="90" title="סובב ימינה" ${src ? '' : 'disabled'}>↻</button>
+          ${mediaState(s).kind !== 'none' ? `<button class="ghost" id="clearMedia" style="margin-inline-start:auto">הסר מדיה</button>` : ''}
+        </div>
+        ${src && src.type === 'video' ? `<div class="timing">
+          <div><label>התחלה (שניות)</label><input id="tStart" type="number" min="0" step=".5" value="${+src.start || 0}"></div>
+          <div><label>אורך (שניות)</label><input id="tLen" type="number" min="2" max="30" step="1" value="${+src.length || 12}"></div>
+        </div>` : ''}
+        <div class="src">${src ? esc(src.name || src.driveId) : (mediaState(s).kind === 'built' ? 'כדי לסובב או לחתוך, בחר את הקובץ מהדרייב' : '')}</div>
+      </div>
+    </div>
+  </div>`;
+}
+function renderAll(){ renderList(); renderEdit(); }
+
+$('#edit').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const s = S[cur], v = e.target.value;
+  if (k === 'he0' || k === 'he1'){ s.he = s.he || ['', '']; s.he[+k[2]] = v; }
+  else if (k === 'year') s.year = v ? +v : '';
+  else if (k === 'lx'){ s.lx = +v; e.target.previousElementSibling.textContent = `מיקום הקו: ${v}%`; }
+  else if (k === 'ar'){ s.ar = +v; s.arLocked = true; }
+  else s[k] = v;
+  if (['he0', 'he1', 'client', 'en'].includes(k)) renderList();
+  touch();
+});
+$('#edit').addEventListener('change', e => {
+  if (e.target.id === 'tStart' || e.target.id === 'tLen'){
+    const src = S[cur].source; src.start = +$('#tStart').value || 0; src.length = +$('#tLen').value || 12; touch();
+  }
+});
+$('#edit').addEventListener('click', e => {
+  const s = S[cur], t = e.target;
+  if (t.dataset.kind){ if (t.dataset.kind === 'event') s.kind = 'event'; else { delete s.kind; s.en = s.en || ''; } touch(); renderAll(); }
+  else if (t.closest('#vis')){ s.hidden = !s.hidden; touch(); renderAll(); }
+  else if (t.dataset.move){ const j = cur + +t.dataset.move; [S[cur], S[j]] = [S[j], S[cur]]; cur = j; touch(); renderAll(); }
+  else if (t.id === 'del'){ if (confirm(`למחוק את "${title(s)}"?`)){ S.splice(cur, 1); cur = Math.max(0, cur - 1); touch(); renderAll(); } }
+  else if (t.id === 'back') document.body.classList.remove('m-edit');
+  else if (t.id === 'pick') openPicker();
+  else if (t.id === 'clearMedia'){ delete s.media; delete s.source; s.mediaRemoved = true; delete LIVE[s.id]; touch(); renderAll(); }
+  else if (t.dataset.rot){
+    s.source.rotate = ((+s.source.rotate || 0) + +t.dataset.rot + 360) % 360; delete s.arLocked; touch(); renderAll();
+  }
+});
+
+/* ---------- Drive picker ---------- */
+let pkSel = null, pkRot = 0, pkTrail = [];
+function openPicker(){ $('#picker').classList.add('on'); pkSel = null; browse(localStorage.pkFolder || ''); }
+$('#pkClose').onclick = () => { $('#picker').classList.remove('on', 'pv-open'); $('#pv').innerHTML = ''; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#picker').classList.contains('on')) $('#pkClose').click(); });
+
+async function browse(folder){
+  $('#grid').innerHTML = `<div class="none">טוען מהדרייב…</div>`;
+  let d;
+  try { d = await call('list', folder ? {folder} : {}); }
+  catch(e){ if (folder){ localStorage.pkFolder = ''; return browse(''); } $('#grid').innerHTML = `<div class="none">${esc(e.message)}</div>`; return; }
+  localStorage.pkFolder = d.folder.parent ? d.folder.id : '';
+  const at = pkTrail.findIndex(x => x.id === d.folder.id);
+  pkTrail = at >= 0 ? pkTrail.slice(0, at + 1) : (d.folder.parent ? [...pkTrail, d.folder] : [d.folder]);
+  $('#crumbs').innerHTML = pkTrail.map((f, i) => (i ? '<span>/</span>' : '') + `<a data-f="${f.parent ? f.id : ''}">${esc(f.name)}</a>`).join('');
+  $('#folders').innerHTML = `<input id="fFilter" placeholder="סינון תיקיות…">` +
+    (d.folder.parent ? `<div class="f up" data-f="${d.folder.parent}">..</div>` : '') +
+    d.dirs.map(f => `<div class="f" data-f="${f.id}">${esc(f.name)}</div>`).join('');
+  $('#fFilter').oninput = e => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#folders .f:not(.up)').forEach(el => el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none'); };
+  $('#grid').innerHTML = d.files.length ? d.files.map(f => `<div class="t" data-id="${f.id}" data-type="${f.type}" data-name="${esc(f.name)}" data-dur="${f.duration}">
+      <div class="im" style="background-image:url('${driveThumb(f.id, 320)}')"></div>
+      <div class="nm"><span class="badge">${f.type === 'video' ? '▶ ' + (f.duration ? Math.round(f.duration) + 's' : '') : '◼'}</span>${esc(f.name)}</div></div>`).join('')
+    : `<div class="none">${d.dirs.length ? 'בחר תיקייה מהרשימה' : 'אין כאן תמונות או סרטונים'}</div>`;
+  $('#grid').scrollTop = 0;
+  if (!pkSel) $('#pv').innerHTML = `<div class="hint">לחץ על קובץ כדי לראות אותו כאן.</div>`;
+}
+document.querySelector('#picker .box').addEventListener('click', e => {
+  const a = e.target.closest('[data-f]'); if (a) browse(a.dataset.f);
+});
+$('#grid').addEventListener('click', e => {
+  const t = e.target.closest('.t'); if (!t) return;
+  document.querySelectorAll('#grid .t.on').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  pkSel = {driveId:t.dataset.id, type:t.dataset.type, name:t.dataset.name, duration:+t.dataset.dur}; pkRot = 0;
+  const v = pkSel.type === 'video';
+  $('#picker').classList.add('pv-open');
+  $('#pv').innerHTML = `
+    <button class="back" id="pvBack">→ חזרה לקבצים</button>
+    <div class="stage">${v ? `<iframe id="pvMedia" src="${drivePreview(pkSel.driveId)}" allow="autoplay"></iframe>` : `<img id="pvMedia" src="${driveThumb(pkSel.driveId, 1200)}" alt="">`}</div>
+    <div class="tools"><button class="rot" data-prot="-90">↺</button><span class="deg" id="pvDeg">0°</span><button class="rot" data-prot="90">↻</button></div>
+    ${v ? `<div class="timing">
+      <div><label>התחלה (שניות)</label><input id="pvStart" type="number" min="0" step=".5" value="0"></div>
+      <div><label>אורך (שניות)</label><input id="pvLen" type="number" min="2" max="30" step="1" value="${Math.min(12, Math.max(2, Math.floor(pkSel.duration || 12)))}"></div></div>` : ''}
+    <button class="primary go" id="pvGo">השתמש בזה לתחנה</button>
+    <div class="src">${esc(pkSel.name)}</div>`;
+});
+$('#pv').addEventListener('click', e => {
+  if (e.target.id === 'pvBack'){ $('#picker').classList.remove('pv-open'); return; }
+  if (e.target.dataset.prot){
+    pkRot = (pkRot + +e.target.dataset.prot + 360) % 360;
+    $('#pvDeg').textContent = pkRot + '°'; $('#pvMedia').style.transform = `rotate(${pkRot}deg)`;
+  }
+  if (e.target.id === 'pvGo'){
+    const s = S[cur], v = pkSel.type === 'video';
+    s.source = {driveId:pkSel.driveId, name:pkSel.name, type:pkSel.type, rotate:pkRot,
+                start:v ? (+$('#pvStart').value || 0) : 0, length:v ? (+$('#pvLen').value || 12) : 0};
+    delete s.media; delete s.mediaRemoved; delete s.arLocked;
+    $('#pkClose').click(); touch(); renderAll();
+  }
+});
+
+/* ---------- publish ---------- */
+$('#btnSite').onclick = () => window.open(SITE, '_blank');
+$('#btnPublish').onclick = async () => {
+  const b = $('#btnPublish'); b.disabled = true; status('שומר בדרייב…');
+  try {
+    // never overwrite a newer save from another window or device without asking
+    const now = await call('deck');
+    if (BASE !== null && JSON.stringify(now.deck) !== BASE &&
+        !confirm('המצגת בדרייב נשמרה בינתיים מחלון או ממכשיר אחר.\nלשמור בכל זאת ולדרוס אותה?\n(ביטול = לא לשמור. אפשר לרענן את העמוד כדי לטעון את הגרסה העדכנית)')){
+      status('לא נשמר: יש גרסה חדשה יותר בדרייב. רענן את העמוד', 'bad'); b.disabled = false; return;
+    }
+    await call('save', {}, {deck:S});
+    BASE = JSON.stringify(S);
+    dirty = false; document.body.classList.remove('dirty');
+    const pend = S.filter(s => mediaState(s).kind === 'pending').length;
+    status(`נשמר ✓ הטקסטים והתחנות המוסתרות כבר באתר (רענן אותו)${pend ? `. סרטונים חדשים: עוד כמה דקות` : ''}`, 'ok');
+  } catch(e){ status('השמירה נכשלה: ' + e.message, 'bad'); }
+  b.disabled = false;
+};
+
+/* ---------- start ---------- */
+async function start(){
+  localStorage.removeItem('gdKey'); localStorage.removeItem('gdUrl');
+  status('טוען מהדרייב…');
+  try {
+    const [d, live] = await Promise.all([call('deck'), liveDeck()]);
+    LIVE = Object.fromEntries(live.map(s => [s.id, s]));
+    S = d.deck || live.map(s => ({...s}));
+    BASE = d.deck ? JSON.stringify(d.deck) : null;
+    renderAll();
+    status(d.deck ? 'מחובר לדרייב ✓' : 'מחובר לדרייב ✓ (נטען מהאתר; השמירה הראשונה תיצור את הקובץ בדרייב)', 'ok');
+    setInterval(async () => {   // pick up built media while the editor is open
+      try { const l = await liveDeck(); LIVE = Object.fromEntries(l.map(s => [s.id, s])); if (!document.querySelector('#picker.on')) renderList(); } catch(_){}
+    }, 60000);
+  } catch(e){
+    status('החיבור נכשל: ' + e.message, 'bad');
+    
+  }
+}
+start();
+</script>
+</body>
+</html>

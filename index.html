@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMMA.LABS תיק יכולות</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one spine line runs the whole document; every slide hinges open from it,
+     text to one side, media to the other. Light/bold word pairs carry the type.
+     depth: far colour haze (0.12x) > sand: a Chladni figure made of grains that belongs to each section
+     (0.35x) and re-forms into the next one while you travel > content (1x).
+     sand also runs down the line, and sprays out of its tip to develop each image grain by grain. */
+  --paper:#F4F2EC;
+  --ink:#121211;
+  --ink-soft:#5F5D58;
+  --hair:rgba(18,18,17,.18);
+  --plate:#141413;
+  --sand:#ECE9E1;
+  --haze-a:rgba(124,92,255,.12);
+  --haze-b:rgba(198,160,255,.11);
+  --font-latin:"Geist","Heebo","Helvetica Neue",Arial,sans-serif;
+  --font-he:"Heebo","Geist","Helvetica Neue",Arial,sans-serif;
+  --edge:clamp(20px,5vw,72px);
+  --gut:clamp(18px,3vw,44px);
+  --mg:clamp(10px,1.4vw,20px);
+  color-scheme:light;
+}
+:root[data-mood="refract"]{--haze-a:rgba(255,168,92,.13);--haze-b:rgba(92,128,255,.13)}
+:root[data-mood="dark"]{
+  --paper:#16131C;--ink:#EFECE6;--ink-soft:#A49FAE;--hair:rgba(239,236,230,.2);
+  --haze-a:rgba(124,84,255,.24);--haze-b:rgba(64,72,210,.2);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{
+  margin:0;position:relative;overflow-x:clip;
+  background:var(--paper);color:var(--ink);
+  font-family:var(--font-he);font-weight:400;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.lt{font-weight:300}
+.bd{font-weight:700}
+
+/* ---------- depth planes ---------- */
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.haze{position:absolute;top:0;left:0;width:100%;will-change:transform}
+.haze i{
+  position:absolute;width:95vmax;height:95vmax;margin:-47.5vmax 0 0 -47.5vmax;border-radius:50%;
+  background:radial-gradient(closest-side,var(--haze-a),transparent);
+}
+.haze i:nth-child(even){background:radial-gradient(closest-side,var(--haze-b),transparent)}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.55}
+
+/* ---------- the line ---------- */
+#line{position:absolute;top:0;left:0;z-index:5;pointer-events:none;overflow:visible}
+#line path{fill:none;stroke:var(--ink)}
+#line .track{stroke-width:1;opacity:.18}
+#line .drawn{stroke-width:1}
+#line .runner{stroke-width:3}
+
+/* ---------- fixed bar ---------- */
+.bar{
+  position:fixed;inset:0 0 auto 0;z-index:4;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--edge);
+  background:linear-gradient(var(--paper) 35%,transparent);
+  opacity:var(--h,0);
+  font-family:var(--font-latin);font-size:12px;letter-spacing:.16em;
+}
+.bar a{color:inherit;text-decoration:none}
+.bar a:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.count{display:flex;gap:.9em;align-items:baseline;direction:ltr;font-variant-numeric:tabular-nums}
+.count .lab{color:var(--ink-soft);text-transform:uppercase}
+
+/* ---------- colour moods (working tool, remove once a direction is chosen) ---------- */
+.moods{
+  position:fixed;left:var(--edge);bottom:14px;z-index:6;
+  display:flex;gap:16px;direction:rtl;
+}
+.moods button{
+  display:flex;align-items:center;gap:7px;padding:7px 0 6px;
+  background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;
+  font:inherit;font-size:11px;color:var(--ink-soft);
+}
+.moods button i{width:8px;height:8px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 1px var(--hair)}
+.moods button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.moods button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* ---------- sections ---------- */
+.sec{position:relative;z-index:1;min-height:100vh;min-height:100svh}
+
+.hero{display:flex;flex-direction:column;align-items:center}
+.hero-top{
+  position:absolute;top:28px;left:var(--edge);right:var(--edge);
+  display:flex;justify-content:space-between;direction:ltr;
+  font-family:var(--font-latin);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+}
+.wordmark{
+  margin:30vh 0 0;margin-top:30svh;direction:ltr;
+  font-family:var(--font-latin);font-size:clamp(34px,7vw,104px);line-height:1;
+  letter-spacing:.1em;margin-right:-.1em;white-space:nowrap;
+}
+.hero-foot{
+  position:absolute;left:0;right:0;bottom:20vh;bottom:20svh;
+  display:grid;grid-template-columns:1fr 1fr;direction:ltr;
+  font-size:clamp(13px,1.15vw,16px);color:var(--ink-soft);
+}
+.hero-foot p{margin:0;direction:rtl}
+.hero-foot p:first-child{text-align:right;padding:0 var(--gut) 0 var(--edge)}
+.hero-foot p:last-child{text-align:left;padding:0 var(--edge) 0 var(--gut)}
+
+/* ---------- eyebrow (shared) ---------- */
+.eyebrow{
+  display:flex;gap:1.2em;align-items:baseline;direction:ltr;justify-content:flex-end;
+  font-family:var(--font-latin);font-size:11px;line-height:1;letter-spacing:.22em;text-transform:uppercase;
+}
+.eyebrow .num{font-weight:700;font-variant-numeric:tabular-nums}
+.tick{
+  position:absolute;top:5px;height:1px;width:calc(var(--gut) - 10px);background:var(--ink);
+  transform:scaleX(var(--p,1));
+}
+
+/* ---------- team: the line splits into three and comes back as one ---------- */
+.t-head{position:absolute;top:11%;right:calc(50% + var(--gut));direction:rtl;text-align:right}
+.t-head .tick{right:calc(-1*var(--gut));transform-origin:right center}
+.t-title{
+  margin:clamp(14px,2vw,26px) 0 0;white-space:nowrap;
+  font-size:clamp(36px,5vw,84px);line-height:1.02;letter-spacing:-.01em;
+}
+.members{position:absolute;inset:0}
+.member{
+  position:absolute;top:50%;right:calc((100 - var(--sx,50))*1% + var(--mg));margin:0;
+  direction:rtl;text-align:right;font-size:clamp(25px,3.7vw,60px);line-height:1.06;letter-spacing:-.01em;
+}
+.member span{display:block}
+
+/* ---------- slide ---------- */
+.slide{
+  display:grid;grid-template-columns:calc(var(--lx)*1%) minmax(0,1fr);
+  align-items:center;direction:ltr;padding-block:15vh;padding-block:15svh;
+}
+.cell{grid-row:1;display:flex;min-width:0}
+.side-l .txtcell,.side-r .medcell{grid-column:1;justify-content:flex-end;padding:0 var(--gut) 0 var(--edge)}
+.side-r .txtcell,.side-l .medcell{grid-column:2;justify-content:flex-start;padding:0 var(--edge) 0 var(--gut)}
+.far .txtcell{justify-content:flex-end}
+
+.txt{
+  position:relative;direction:rtl;text-align:right;width:fit-content;max-width:min(27rem,100%);
+  transform:translate3d(0,calc(var(--py,0)*-16px),0);
+}
+.title{
+  margin:clamp(18px,2.6vw,34px) 0 clamp(16px,2vw,26px);
+  font-size:clamp(38px,4.3vw,70px);line-height:1.02;letter-spacing:-.01em;
+}
+.title span{display:block}
+/* event stations: who it was for, with room for their mark */
+.client{
+  display:flex;align-items:center;gap:14px;margin-top:clamp(18px,2.4vw,30px);
+  font-size:clamp(15px,1.35vw,20px);font-weight:500;letter-spacing:.01em;
+}
+.logo{
+  flex:none;display:grid;place-items:center;width:46px;height:46px;
+  border:1px dashed var(--hair);border-radius:50%;
+  font-size:9px;font-weight:400;color:var(--ink-soft);
+}
+.logo.has{width:auto;height:46px;max-width:140px;border:0;border-radius:0}
+.logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.client + .title{margin-top:clamp(12px,1.5vw,20px)}
+.body{margin:0;max-width:30ch;font-size:clamp(16px,1.25vw,19px);line-height:1.6;text-wrap:pretty}
+.meta{
+  display:flex;gap:clamp(18px,2.2vw,34px);margin:clamp(22px,2.6vw,36px) 0 0;
+  padding-top:14px;border-top:1px solid var(--hair);
+  font-size:13px;
+}
+.meta div{display:flex;flex-direction:column;gap:6px}
+.meta dt{color:var(--ink-soft);font-size:11px;letter-spacing:.06em}
+.meta dd{margin:0;font-weight:500}
+.side-l .tick{right:calc(-1*var(--gut));transform-origin:right center}
+.side-r .tick{left:calc(-1*var(--gut));transform-origin:left center}
+.far .tick{display:none}
+
+.media{margin:0;width:min(100%,calc(62vh*var(--ar)));width:min(100%,calc(62svh*var(--ar)));direction:rtl}
+.frame{position:relative;aspect-ratio:var(--ar);overflow:hidden}
+.frame>*{
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;
+  transform:translate3d(0,calc(var(--py,0)*-4%),0) scale(1.12);
+}
+/* data-s: 0 = not yet reached, 1 = being developed by sand (mask canvas shows), 2 = fully open (real media shows) */
+.frame>.mask{filter:blur(calc(var(--bl,0)*1px))}
+.frame[data-s="0"]>*{visibility:hidden}
+.frame[data-s="1"]>.src{visibility:hidden}
+.frame[data-s="2"]>.mask{visibility:hidden}
+.media figcaption{
+  display:flex;justify-content:space-between;gap:16px;margin-top:12px;
+  font-size:11px;color:var(--ink-soft);
+}
+.media figcaption span:first-child{direction:ltr;font-family:var(--font-latin);letter-spacing:.18em;font-variant-numeric:tabular-nums}
+
+/* ---------- reveal: everything opens out of the line ---------- */
+.rv{
+  clip-path:inset(-14% var(--cr,-4%) -14% var(--cl,-4%));
+  transform:translate3d(var(--tx,0px),0,0);
+  will-change:clip-path,transform;
+}
+.from-left{--cr:calc((1 - var(--p,1))*104% - 4%);--tx:calc((1 - var(--p,1))*-32px)}
+.from-right{--cl:calc((1 - var(--p,1))*104% - 4%);--tx:calc((1 - var(--p,1))*32px)}
+.from-far{--cl:calc((1 - var(--p,1))*104% - 4%);--tx:calc((1 - var(--p,1))*9vw)}
+.door{transform:none}
+
+/* ---------- outro ---------- */
+.outro{display:flex;justify-content:center;text-align:center}
+.outro .grp{padding:52vh var(--edge) 0;padding-top:52svh}
+.outro h2{margin:0;font-size:clamp(44px,7vw,104px);line-height:1;letter-spacing:-.01em}
+.outro p{margin:22px 0 0;font-size:clamp(16px,1.25vw,19px);color:var(--ink-soft)}
+.outro .slot{margin-top:34px;font-size:12px;letter-spacing:.06em}
+
+/* ---------- phone: the line moves to the right margin, everything opens leftward ---------- */
+@media (max-width:799px){
+  :root{--gut:22px;--mg:9px}
+  .bar{padding-right:calc(22px + var(--gut))}
+  .count .lab{display:none}
+  .moods{gap:6px;bottom:8px}
+  .moods button{padding:10px 8px}
+  .moods button span{display:none}
+  .t-head{right:calc(50% + 14px)}
+  .t-head .tick{right:-14px;width:8px}
+  .t-title{white-space:normal}
+  .t-title span{display:block}
+  .slide{display:block;direction:rtl;padding-block:14vh;padding-block:14svh}
+  .slide .cell{display:block;padding:0 calc(22px + var(--gut)) 0 20px}
+  .slide .medcell{margin-top:38px}
+  .txt{width:auto;max-width:none}
+  .title{font-size:clamp(38px,12vw,56px)}
+  .media{width:min(100%,calc(58svh*var(--ar)))}
+  .slide .tick{display:block;left:auto;right:calc(-1*var(--gut));transform-origin:right center}
+  .from-left,.from-far{--cr:-4%;--cl:calc((1 - var(--p,1))*104% - 4%);--tx:calc((1 - var(--p,1))*28px)}
+  .meta{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{clip-path:none;transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="depth" aria-hidden="true">
+  <div class="haze" id="haze">
+    <i style="left:78%;top:8%"></i><i style="left:16%;top:34%"></i><i style="left:72%;top:61%"></i><i style="left:22%;top:88%"></i>
+  </div>
+  <canvas id="bg"></canvas>
+  <div class="grain" id="grain"></div>
+</div>
+
+<header class="bar">
+  <a href="#top" dir="ltr"><span class="lt">GAMMA</span><span class="bd">.LABS</span></a>
+  <span class="count"><span class="lab" id="lab"></span><span><b id="cur">00</b> / <span id="tot">00</span></span></span>
+</header>
+
+<nav class="moods" aria-label="צבעוניות">
+  <button type="button" id="mood-uv" data-mood="uv" aria-pressed="true" style="--sw:#7C5CFF"><i></i><span>אולטרה־סגול</span></button>
+  <button type="button" id="mood-spectrum" data-mood="spectrum" aria-pressed="false" style="--sw:conic-gradient(#FFA85C,#FF6C9A,#9A6CFF,#5C80FF,#FFA85C)"><i></i><span>ספקטרום</span></button>
+  <button type="button" id="mood-refract" data-mood="refract" aria-pressed="false" style="--sw:linear-gradient(90deg,#FFA85C 50%,#5C80FF 50%)"><i></i><span>שבירה</span></button>
+  <button type="button" id="mood-dark" data-mood="dark" aria-pressed="false" style="--sw:#16131C"><i></i><span>חדר חשוך</span></button>
+</nav>
+
+<section class="sec hero" data-lx="50">
+  <div class="hero-top"><span>Art</span><span>Motion</span><span>Technology</span></div>
+  <h1 class="wordmark"><span class="lt">GAMMA</span><span class="bd">.LABS</span></h1>
+  <div class="hero-foot">
+    <p>תיק יכולות · אירועים ועבודות נבחרות</p>
+    <p>סטודיו לאמנות, תנועה וטכנולוגיה</p>
+  </div>
+</section>
+
+<section class="sec team" data-lx="50" data-en="The Team">
+  <div class="t-head grp" data-at="0">
+    <i class="tick" data-d="0"></i>
+    <div class="eyebrow rv from-right" data-d="0"><span>The Team</span></div>
+    <h2 class="t-title rv from-right" data-d=".08"><span class="lt">הכל זה</span> <span class="bd">בצוות</span></h2>
+  </div>
+  <div class="members grp" data-at=".28">
+    <p class="member rv from-right" data-d="0"><span class="lt">רותם</span><span class="bd">מור</span></p>
+    <p class="member rv from-right" data-d=".1"><span class="lt">יוחאי</span><span class="bd">סודרי</span></p>
+    <p class="member rv from-right" data-d=".2"><span class="lt">שני</span><span class="bd">אלוש</span></p>
+  </div>
+</section>
+
+<main id="deck"></main>
+
+<section class="sec outro" data-lx="50" data-en="Contact">
+  <div class="grp">
+    <h2 class="rv from-right" data-d="0"><span class="lt">בואו</span> <span class="bd">נדבר</span></h2>
+    <p class="rv from-right" data-d=".15">הפרויקט הבא מתחיל בקו אחד.</p>
+    <p class="slot rv from-right" data-d=".3">פרטי קשר · יתווספו כאן</p>
+  </div>
+</section>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<svg id="line" aria-hidden="true">
+  <defs>
+    <clipPath id="clip-drawn" clipPathUnits="userSpaceOnUse"><rect id="cdr" x="0" y="0" width="0" height="0"/></clipPath>
+    <clipPath id="clip-runner" clipPathUnits="userSpaceOnUse"><rect id="crr" x="0" y="0" width="0" height="0"/></clipPath>
+  </defs>
+  <path class="track" id="p-track"/>
+  <path class="drawn" id="p-drawn" clip-path="url(#clip-drawn)"/>
+  <path class="runner" id="p-runner" clip-path="url(#clip-runner)"/>
+</svg>
+
+<!-- content.js is fetched fresh on every visit, so a save in the editor never hides behind a cached copy -->
+<script>document.write('<script src="content.js?t=' + Date.now() + '"><\/script>');</script>
+<script>
+const startDeck = () => {
+  /* ------------------------------------------------------------------
+     CONTENT — one entry per station, in order. Two kinds:
+       event      = a real job: client, he:[light line, bold line], optional logo:'…' (image src), body, place, year
+       capability = what the studio does: en, he, body, optional project / client / year
+     Either kind takes media: {type:'image'|'video', src:'…'}. Delete an entry to drop a station.
+     lx   = where the line stands on this slide (% of width)
+     side = which side of the line the text opens on ('l' | 'r')
+     mode = 'hug' opens out of the line, 'far' travels in from the right edge
+     ar   = media frame aspect ratio (width / height)
+     ------------------------------------------------------------------ */
+  // media files live in media/. A still (jpg) stands in until a project's video is added;
+  // a video takes its still as poster: media:{type:'video', src:'media/x.mp4', poster:'media/x.jpg'}
+  // stations live in content.js (window.DECK); hidden ones are skipped
+  const SLIDES = (window.DECK || []).filter(s => !s.hidden);
+
+  const pad = n => String(n).padStart(2, '0');
+  const deck = document.getElementById('deck');
+
+  SLIDES.forEach((s, i) => {
+    const n = i + 1;
+    const far = s.side === 'r' && s.mode === 'far';
+    const txtDir = s.side === 'l' ? 'from-right' : (far ? 'from-far' : 'from-left');
+    const medDir = s.side === 'l' ? 'from-left' : 'from-right';
+    const media = s.media
+      ? (s.media.type === 'video'
+          ? `<video class="src" src="${s.media.src}"${s.media.poster ? ` poster="${s.media.poster}"` : ''} muted loop playsinline preload="metadata"></video>`
+          : `<img class="src" src="${s.media.src}" alt="${s.project || s.client || s.en}" decoding="async">`)
+      : `<canvas class="src" data-n="${n}" data-ar="${s.ar}"></canvas>`;
+    const ev = s.kind === 'event';
+    const en = ev ? 'Event' : s.en;
+    // a field that is empty is left out altogether (no placeholder, no dash)
+    const has = v => v != null && String(v).trim() !== '';
+    const cap = s.media ? (ev ? (s.client || '') : (s.project || '')) : '';
+    const client = ev && (has(s.client) || s.logo) ? `
+          <div class="client rv ${txtDir}" data-d=".05">${s.logo ? `<span class="logo has"><img src="${s.logo}" alt="${s.client || ''}"></span>` : ''}${has(s.client) ? `<span>${s.client}</span>` : ''}</div>` : '';
+    const fields = ev ? [['מקום', s.place], ['שנה', s.year]] : [['פרויקט', s.project], ['לקוח', s.client], ['שנה', s.year]];
+    const meta = fields.filter(f => has(f[1])).map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+    const sec = document.createElement('section');
+    sec.className = `sec slide side-${s.side} ${far ? 'far' : 'hug'}`;
+    sec.id = 's' + pad(n);
+    sec.dataset.lx = s.lx;
+    sec.dataset.en = s.kind === 'event' ? 'Event' : s.en;
+    sec.style.setProperty('--lx', s.lx);
+    sec.style.setProperty('--ar', s.ar);
+    sec.innerHTML = `
+      <div class="cell txtcell grp">
+        <div class="txt">
+          <i class="tick" data-d="0"></i>
+          <div class="eyebrow rv ${txtDir}" data-d="0"><span class="en">${en}</span><span class="num">${pad(n)}</span></div>${client}
+          <h2 class="title rv ${txtDir}" data-d=".1"><span class="lt">${(s.he || [])[0] || ''}</span><span class="bd">${(s.he || [])[1] || ''}</span></h2>
+          ${s.body ? `<p class="body rv ${txtDir}" data-d=".2">${s.body}</p>` : ''}
+          ${meta ? `<dl class="meta rv ${txtDir}" data-d=".32">${meta}</dl>` : ''}
+        </div>
+      </div>
+      <div class="cell medcell grp">
+        <figure class="media">
+          <div class="frame" data-s="2">${media}<canvas class="mask"></canvas></div>
+          <figcaption class="rv ${medDir}" data-d=".36"><span>FIG. ${pad(n)} · MODE ${n}·${n + 2}</span><span>${cap}</span></figcaption>
+        </figure>
+      </div>`;
+    deck.appendChild(sec);
+  });
+
+  /* ---------- placeholder plates: sand on a Chladni plate, antisymmetric (k, k+2) ladder ---------- */
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function plate(cv){
+    const n = +cv.dataset.n, m = n + 2, ar = +cv.dataset.ar, L = 720;
+    const w = ar >= 1 ? L : Math.round(L * ar), h = ar >= 1 ? Math.round(L / ar) : L;
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
+    const s = Math.min(w, h), rng = mulberry32(1000 + n * 7919);
+    const cxn = new Float32Array(w), cxm = new Float32Array(w), cyn = new Float32Array(h), cym = new Float32Array(h);
+    for (let x = 0; x < w; x++){const u = (x - w / 2) / s + .5; cxn[x] = Math.cos(n * Math.PI * u); cxm[x] = Math.cos(m * Math.PI * u);}
+    for (let y = 0; y < h; y++){const v = (y - h / 2) / s + .5; cyn[y] = Math.cos(n * Math.PI * v); cym[y] = Math.cos(m * Math.PI * v);}
+    const band = 5.5 * Math.PI * Math.hypot(n, m) * .5 / s, inv = 1 / (band * band);
+    const P = [20, 20, 19], S = [236, 233, 225];
+    let k = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+      const f = cxn[x] * cym[y] - cxm[x] * cyn[y];
+      const dens = Math.exp(-f * f * inv);
+      if (rng() < dens * .9 + .006){
+        const a = .5 + .5 * rng();
+        d[k++] = P[0] + (S[0] - P[0]) * a; d[k++] = P[1] + (S[1] - P[1]) * a; d[k++] = P[2] + (S[2] - P[2]) * a;
+      } else {
+        const j = (rng() - .5) * 6;
+        d[k++] = P[0] + j; d[k++] = P[1] + j; d[k++] = P[2] + j;
+      }
+      d[k++] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  document.getElementById('tot').textContent = pad(SLIDES.length);
+  const plates = [...document.querySelectorAll('canvas[data-n]')];
+  function nextPlate(i){ if (i < plates.length){ plate(plates[i]); setTimeout(() => nextPlate(i + 1), 0); } else if (ready){ frames.forEach(F => F.lastP = -1); render(v); } }
+  setTimeout(() => nextPlate(0), 0);
+
+  /* ---------- paper grain (seeded, static) ---------- */
+  (function(){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'), im = x.createImageData(128, 128), d = im.data, rng = mulberry32(4242);
+    for (let i = 0; i < d.length; i += 4){ d[i] = d[i + 1] = d[i + 2] = 128; d[i + 3] = rng() * 26; }
+    x.putImageData(im, 0, 0);
+    document.getElementById('grain').style.backgroundImage = `url(${c.toDataURL()})`;
+  })();
+
+  /* ---------- colour moods ---------- */
+  const MOODS = {
+    // two grain colours per mood
+    uv:       {tints: [[96, 70, 230], [136, 104, 244]]},
+    spectrum: {tints: null},
+    refract:  {tints: [[232, 128, 44], [58, 104, 240]]},
+    dark:     {tints: [[166, 146, 255], [130, 160, 255]], gain: 1.3}
+  };
+  const root = document.documentElement;
+  let mood = 'uv';
+  try { const m = localStorage.getItem('gl-mood'); if (m && MOODS[m]) mood = m; } catch (e) {}
+  function hsl(h, s, l){
+    const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+    return [f(0), f(8), f(4)];
+  }
+
+  /* ---------- the line + scroll-scrubbed reveals (everything is a function of scroll) ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = document.getElementById('line');
+  const pTrack = document.getElementById('p-track'), pDrawn = document.getElementById('p-drawn'), pRunner = document.getElementById('p-runner');
+  const cdr = document.getElementById('cdr'), crr = document.getElementById('crr');
+  const bar = document.querySelector('.bar'), curEl = document.getElementById('cur'), labEl = document.getElementById('lab');
+  const haze = document.getElementById('haze');
+  const bg = document.getElementById('bg'), bctx = bg.getContext('2d');
+  const fxc = document.getElementById('fx'), fx = fxc.getContext('2d');
+  const RL = 64;                       // runner length, px
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let W = 0, vh = 0, docH = 0, mobile = false, secs = [], groups = [], pels = [], yStart = 0, yEnd = 0, lastKey = '';
+  let segs = [], frames = [], dpr = 1, ink = '#121211', ready = false, lastHue = -1;
+
+  /* ---------- sand ---------- */
+  const K = innerWidth < 800 ? 1500 : 2800;          // grains in the background figure
+  const HOMES = {};                                  // per Chladni mode: where grains come to rest (unit plate, centred)
+  function homes(n){
+    if (HOMES[n]) return HOMES[n];
+    const m = n + 2, rng = mulberry32(77 + n * 131), PI = Math.PI, pts = [];
+    const sig = .012 * PI * Math.hypot(n, m) * .6, inv = 1 / (sig * sig);
+    let guard = 0;
+    while (pts.length < K && guard++ < 3e6){
+      const u = rng(), q = rng(), dx = u - .5, dy = q - .5, r2 = (dx * dx + dy * dy) * 4;
+      if (r2 >= 1) continue;
+      const fall = 1 - r2;                           // the figure thins out toward the rim of the plate
+      const f = Math.cos(n * PI * u) * Math.cos(m * PI * q) - Math.cos(m * PI * u) * Math.cos(n * PI * q);
+      if (rng() < Math.exp(-f * f * inv) * fall * fall + .004 * fall) pts.push([dx, dy]);
+    }
+    for (let i = 0; pts.length < K; i++) pts.push(pts.length ? pts[i % pts.length] : [0, 0]);
+    pts.sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));   // grains keep their bearing between figures
+    const out = new Float32Array(K * 2);
+    pts.forEach((pt, i) => { out[i * 2] = pt[0]; out[i * 2 + 1] = pt[1]; });
+    return HOMES[n] = out;
+  }
+  const gDel = new Float32Array(K), gSw = new Float32Array(K), gZ = new Float32Array(K);
+  // gZ = how far out of focus a grain is: most are small soft points, a few are large faint discs
+  (function(){ const r = mulberry32(31337); for (let i = 0; i < K; i++){ gDel[i] = r() * .35; gSw[i] = (r() - .5) * .44; const z = r(); gZ[i] = z * z * z; } })();
+  // every grain is drawn as a soft dot: a small radial-falloff sprite, tinted
+  function makeSprite(color){
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.3, 'rgba(0,0,0,.62)'); g.addColorStop(.62, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  let spr = [null, null], sprKey = '', sprInk = null;
+  function sprites(tints){
+    const key = tints[0].join() + '|' + tints[1].join();
+    if (key !== sprKey){ sprKey = key; spr = tints.map(c => makeSprite(`rgb(${c[0]},${c[1]},${c[2]})`)); }
+  }
+  const SN = 70;                                     // grains running down the line
+  const sPh = new Float32Array(SN), sK = new Float32Array(SN), sLane = new Float32Array(SN), sSz = new Float32Array(SN);
+  (function(){ const r = mulberry32(2024); for (let i = 0; i < SN; i++){ sPh[i] = r(); sK[i] = .25 + r() * .65; sLane[i] = (r() - .5) * (r() < .25 ? 30 : 11); sSz[i] = r() < .25 ? 2 : 1.2; } })();
+  const FL = .1;                                     // share of a reveal a grain spends in flight
+
+  function measure(){
+    W = root.clientWidth; vh = window.innerHeight; mobile = W < 800;
+    const sy = window.scrollY;
+    pels.forEach(p => p.el.style.removeProperty('--py'));
+    secs = [...document.querySelectorAll('.sec')].map(el => {
+      const isSlide = el.classList.contains('slide');
+      return {el, isSlide, top: el.offsetTop, h: el.offsetHeight,
+              x: Math.round(mobile && isSlide ? W - 22 : W * parseFloat(el.dataset.lx) / 100) + .5};
+    });
+    groups = [...document.querySelectorAll('.grp')].map(g => {
+      const sec = g.closest('.sec');
+      let anchor;
+      if (g.dataset.at != null) anchor = sec.offsetTop + (+g.dataset.at) * sec.offsetHeight;
+      else if (mobile && sec.classList.contains('slide')) anchor = g.getBoundingClientRect().top + sy - .25 * vh;
+      else anchor = sec.offsetTop + .16 * vh;
+      return {el: g, anchor, last: -1, els: [...g.querySelectorAll('[data-d]')].map(el => ({el, d: +el.dataset.d}))};
+    });
+    pels = [...document.querySelectorAll('.txt,.frame')].map(el => {
+      const r = el.getBoundingClientRect();
+      return {el, cy: r.top + sy + r.height / 2, last: 9};
+    });
+    const first = secs[0], last = secs[secs.length - 1];
+    const wm = document.querySelector('.wordmark'), oh = document.querySelector('.outro h2');
+    yStart = first.top + wm.offsetTop + wm.offsetHeight + Math.round(vh * .05);
+    yEnd = last.top + oh.offsetTop - Math.round(vh * .05);
+    docH = last.top + last.h;
+    const bend = Math.min(vh * .13, 150);
+    let d = `M${secs[0].x} ${yStart}`, py = yStart;
+    segs = [];
+    for (let i = 0; i < secs.length - 1; i++){
+      const a = secs[i], b = secs[i + 1];
+      const yA = a.top + a.h - bend, yB = b.top + bend, ym = (yA + yB) / 2;
+      d += ` L${a.x} ${yA}`;
+      d += a.x === b.x ? ` L${b.x} ${yB}` : ` C${a.x} ${ym} ${b.x} ${ym} ${b.x} ${yB}`;
+      segs.push({y1: yA, x0: a.x, x1: a.x}, {y0: yA, y1: yB, x0: a.x, x1: b.x});
+      py = yB;
+    }
+    d += ` L${last.x} ${yEnd}`;
+    segs.push({y1: Infinity, x0: last.x, x1: last.x});
+    // team: two strands leave the spine, run beside it, and return
+    const team = secs.find(s => s.el.classList.contains('team'));
+    if (team){
+      const fork = mobile ? [24, 76] : [30, 70];
+      const yF = team.top + team.h * .28, yP = team.top + team.h * .46;
+      const yM = team.top + team.h - bend, yQ = yM - team.h * .12;
+      for (const fx of fork){
+        const bx = Math.round(W * fx / 100) + .5, m1 = (yF + yP) / 2, m2 = (yQ + yM) / 2;
+        d += ` M${team.x} ${yF} C${team.x} ${m1} ${bx} ${m1} ${bx} ${yP} L${bx} ${yQ} C${bx} ${m2} ${team.x} ${m2} ${team.x} ${yM}`;
+      }
+      const sx = [fork[1], 50, fork[0]];
+      team.el.querySelectorAll('.member').forEach((el, i) => el.style.setProperty('--sx', sx[i]));
+    }
+    svg.setAttribute('width', W); svg.setAttribute('height', docH); svg.setAttribute('viewBox', `0 0 ${W} ${docH}`);
+    pTrack.setAttribute('d', d); pDrawn.setAttribute('d', d); pRunner.setAttribute('d', d);
+    cdr.setAttribute('width', W); crr.setAttribute('width', W); crr.setAttribute('height', RL);
+    haze.style.height = (vh + .12 * Math.max(0, docH - vh)) + 'px';
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [bg, fxc]){ c.width = Math.round(W * dpr); c.height = Math.round(vh * dpr); }
+    // which figure each section rests on, how present it is, and where its plate is centred
+    const cyc = [3, 1, 4, 2]; let si = 0;
+    secs.forEach(sc => {
+      if (sc.isSlide){ sc.mode = cyc[si++ % 4]; sc.ba = .26; sc.px = mobile ? W / 2 : sc.x; }
+      else if (sc.el.classList.contains('team')){ sc.mode = 2; sc.ba = .34; sc.px = sc.x; }
+      else if (sc.el.classList.contains('outro')){ sc.mode = 2; sc.ba = .5; sc.px = sc.x; }
+      else { sc.mode = 1; sc.ba = .55; sc.px = sc.x; }
+      homes(sc.mode);
+    });
+    // where the type sits, per section, so the sand can thin out behind it
+    secs.forEach(sc => sc.rects = []);
+    document.querySelectorAll('.wordmark,.hero-foot p,.t-head,.member,.txt,.outro .grp').forEach(el => {
+      const sc = secs.find(q => q.el === el.closest('.sec'));
+      if (!sc) return;
+      if (el.classList.contains('member')){
+        sc.rects.push({l: el.offsetLeft, r: el.offsetLeft + el.offsetWidth, t: sc.top + el.offsetTop, b: sc.top + el.offsetTop + el.offsetHeight});
+      } else {
+        const r = el.getBoundingClientRect();
+        sc.rects.push({l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy});
+      }
+    });
+    // media frames: a jittered grid of grains, each with the moment it lands
+    const anchorOf = new Map(groups.map(g => [g.el, g.anchor]));
+    frames = [...document.querySelectorAll('.frame')].map((el, idx) => {
+      const r = el.getBoundingClientRect(), w = r.width, h = r.height, left = r.left + window.scrollX, top = r.top + sy;
+      const sc = secs.find(q => q.el === el.closest('.sec'));
+      const lineRight = left + w / 2 < sc.x;
+      const g = clamp(Math.sqrt(w * h / (mobile ? 2000 : 3600)), 5, 12), cols = Math.ceil(w / g), rows = Math.ceil(h / g), n = cols * rows;
+      const gx = new Float32Array(n), gy = new Float32Array(n), th = new Float32Array(n), bl = new Float32Array(n);
+      const rng = mulberry32(900 + idx * 53);
+      for (let rr = 0, i = 0; rr < rows; rr++) for (let cc = 0; cc < cols; cc++, i++){
+        gx[i] = (cc + .5 + (rng() - .5) * .8) * g; gy[i] = (rr + .5 + (rng() - .5) * .8) * g;
+        const dn = .8 * (lineRight ? w - gx[i] : gx[i]) / w + .2 * gy[i] / h;
+        th[i] = .04 + .6 * clamp(dn) + .12 * rng(); bl[i] = (rng() - .5) * .44;
+      }
+      const mask = el.querySelector('.mask'), k = Math.min(dpr, 1.5);
+      mask.width = Math.max(1, Math.round(w * k)); mask.height = Math.max(1, Math.round(h * k));
+      const src = el.querySelector('.src');
+      let still = null;
+      if (src.tagName === 'VIDEO' && src.poster){ still = new Image(); still.src = src.poster; }
+      return {el, src, still, mask, mctx: mask.getContext('2d'), k, left, top, w, h, g, n, gx, gy, th, bl,
+              anchor: anchorOf.get(el.closest('.grp')), pel: pels.find(q => q.el === el), state: -1, lastP: -1};
+    });
+    lastKey = ''; lastHue = -1;
+  }
+
+  /* where the spine is at document height y */
+  function lineX(y){
+    for (const g of segs){
+      if (y > g.y1) continue;
+      if (g.x0 === g.x1 || g.y0 == null) return g.x0;
+      const q = clamp((y - g.y0) / (g.y1 - g.y0));
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 14; i++){ const t = (lo + hi) / 2; (1.5 * t - 1.5 * t * t + t * t * t < q) ? lo = t : hi = t; }
+      const t = (lo + hi) / 2;
+      return g.x0 + (g.x1 - g.x0) * (3 * t * t - 2 * t * t * t);
+    }
+    return segs.length ? segs[segs.length - 1].x0 : W / 2;
+  }
+  /* Background: each section owns a Chladni figure made of grains, hanging deeper than the page (0.35x).
+     Travelling between two sections, every grain leaves its place in one figure and arcs to its place in the next. */
+  function drawBg(v){
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bctx.clearRect(0, 0, W, vh);
+    let i = 0;
+    for (let j = 0; j < secs.length; j++) if (secs[j].top <= v + .5) i = j;
+    const A = secs[i], B = secs[Math.min(i + 1, secs.length - 1)];
+    const restEnd = Math.max(A.top, A.top + A.h - vh);
+    let e = B === A ? 0 : clamp((v - restEnd) / Math.max(1, B.top - restEnd));
+    if (reduce) e = e < .5 ? 0 : 1;
+    const S = Math.min(W, vh) * .95, PAR = reduce ? 0 : .35;
+    const ax0 = A.px, bx0 = B.px;
+    const UA = HOMES[A.mode], UB = HOMES[B.mode], M = MOODS[mood];
+    let tints = M.tints;
+    if (mood === 'spectrum'){
+      const t = clamp(v / Math.max(1, docH - vh)), h = ((30 - t * 150) % 360 + 360) % 360;
+      const hq = Math.round(h / 3) * 3;
+      tints = [hsl(hq, .8, .52), hsl((hq + 320) % 360, .8, .56)];
+      if (Math.abs(h - lastHue) > .5){
+        lastHue = h;
+        const a = hsl(h, .9, .64), b = hsl((h + 320) % 360, .9, .7);
+        root.style.setProperty('--haze-a', `rgba(${a[0]},${a[1]},${a[2]},.16)`);
+        root.style.setProperty('--haze-b', `rgba(${b[0]},${b[1]},${b[2]},.14)`);
+      }
+    }
+    sprites(tints);
+    const base = clamp((A.ba + (B.ba - A.ba) * e + .2 * Math.sin(Math.PI * e)) * 1.05 * (M.gain || 1));
+    const R = (A === B ? A.rects : A.rects.concat(B.rects)).filter(q => q.b - target > -80 && q.t - target < vh + 80);
+    const nR = R.length, offA = PAR * Math.max(0, v - restEnd), offB = PAR * Math.max(0, B.top - v), AV = 72;
+    for (let pass = 0; pass < 2; pass++){
+      const img = spr[pass];
+      for (let k = pass; k < K; k += 2){
+        let ek = clamp((e - gDel[k]) / .65); ek = ek * ek * (3 - 2 * ek);
+        const z = gZ[k], dp = 1 + (z - .3) * .8;                 // out-of-focus grains sit nearer and drift a little more
+        const ax = ax0 + UA[k * 2] * S, ay = vh * .5 - offA * dp + UA[k * 2 + 1] * S;
+        const bx = bx0 + UB[k * 2] * S, by = vh * .5 + offB * dp + UB[k * 2 + 1] * S;
+        const sw = gSw[k] * Math.sin(Math.PI * ek);
+        const x = ax + (bx - ax) * ek - (by - ay) * sw, y = ay + (by - ay) * ek + (bx - ax) * sw;
+        let m = 1;
+        for (let j = 0; j < nR; j++){
+          const q = R[j], dx = x < q.l ? q.l - x : x > q.r ? x - q.r : 0, ty = y + target, dy = ty < q.t ? q.t - ty : ty > q.b ? ty - q.b : 0;
+          if (dx < AV && dy < AV){ const d = Math.min(1, Math.hypot(dx, dy) / AV), f = d * d * (3 - 2 * d); if (f < m) m = f; }
+        }
+        const rad = 1.7 + z * 8;
+        bctx.globalAlpha = base * (.1 + .9 * m) / (1 + z * 7);
+        bctx.drawImage(img, x - rad, y - rad, rad * 2, rad * 2);
+      }
+    }
+    bctx.globalAlpha = 1;
+  }
+
+  /* Sand running down the line toward its tip. */
+  function drawStream(v, tip){
+    const Lt = vh * .55;
+    for (let j = 0; j < SN; j++){
+      const off = (((sPh[j] * Lt + v * sK[j]) % Lt) + Lt) % Lt, y = tip - Lt + off;
+      if (y < yStart) continue;
+      const x = lineX(y) + sLane[j] + Math.sin(y * .013 + j) * 2.5, z = sSz[j];
+      fx.globalAlpha = Math.min(1, off / (Lt * .25)) * .55;
+      fx.drawImage(sprInk, x - z * 1.8, y - target - z * 1.8, z * 3.6, z * 3.6);
+    }
+    fx.globalAlpha = 1;
+  }
+
+  /* An image is developed by sand: each grain flies out of the tip of the line, lands, and the picture
+     blooms outward from where it landed until the grains have merged into the whole frame. */
+  function drawMask(F, P){
+    const c = F.mctx;
+    c.setTransform(F.k, 0, 0, F.k, 0, 0);
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0, 0, F.w, F.h);
+    c.fillStyle = '#000';
+    c.beginPath();
+    for (let i = 0; i < F.n; i++){
+      const t = P - F.th[i];
+      if (t <= 0) continue;
+      const q = Math.min(1, t / .22), rr = F.g * (.18 + 1.2 * (1 - (1 - q) * (1 - q)));
+      c.moveTo(F.gx[i] + rr, F.gy[i]);
+      c.arc(F.gx[i], F.gy[i], rr, 0, 6.2832);
+    }
+    c.fill();
+    // a video that has no frame yet is developed from its poster
+    const s = F.src.tagName === 'VIDEO' && F.src.readyState < 2 && F.still && F.still.naturalWidth ? F.still : F.src;
+    const sw = s.videoWidth || s.naturalWidth || s.width, sh = s.videoHeight || s.naturalHeight || s.height;
+    if (!sw || !sh) return;
+    c.globalCompositeOperation = 'source-in';
+    const sc = Math.max(F.w / sw, F.h / sh), dw = sw * sc, dh = sh * sc;
+    c.drawImage(s, (F.w - dw) / 2, (F.h - dh) / 2, dw, dh);
+    c.globalCompositeOperation = 'source-over';
+  }
+  function drawFlights(F, P, ox, oy){
+    const py = F.pel && F.pel.last < 2 ? F.pel.last : 0;
+    const cx = F.left + F.w / 2, cy = F.top - target + F.h / 2 - py * .04 * F.h;
+    const x0 = F.left, x1 = F.left + F.w, y0 = F.top - target, y1 = y0 + F.h;
+    for (let i = 0; i < F.n; i += 2){
+      const t0 = F.th[i] - FL;
+      if (P <= t0 || P >= F.th[i]) continue;
+      const lx = cx + (F.gx[i] - F.w / 2) * 1.12, ly = cy + (F.gy[i] - F.h / 2) * 1.12;
+      if (lx < x0 || lx > x1 || ly < y0 || ly > y1) continue;
+      const q = (P - t0) / FL, e = q * q * (3 - 2 * q), sw = F.bl[i] * Math.sin(Math.PI * q);
+      const dx = lx - ox, dy = ly - oy;
+      fx.globalAlpha = Math.min(1, q * 4) * .85;
+      fx.drawImage(sprInk, ox + dx * e - dy * sw - 3, oy + dy * e + dx * sw - 3, 6, 6);
+    }
+    fx.globalAlpha = 1;
+  }
+
+  function render(v){
+    const probe = v + vh * .62;
+    const tip = clamp(probe, yStart + RL, yEnd);
+    cdr.setAttribute('height', tip);
+    crr.setAttribute('y', tip - RL);
+    fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fx.clearRect(0, 0, W, vh);
+    if (!reduce){
+      for (const g of groups){
+        const r = clamp((probe - g.anchor) / (vh * .44));
+        if (Math.abs(r - g.last) > .0005){
+          g.last = r;
+          for (const e of g.els) e.el.style.setProperty('--p', ease(clamp((r - e.d) / .6)).toFixed(4));
+        }
+      }
+      for (const q of pels){
+        const py = clamp((q.cy - (v + vh / 2)) / vh, -1.2, 1.2);
+        if (Math.abs(py - q.last) > .002){ q.last = py; q.el.style.setProperty('--py', py.toFixed(3)); }
+      }
+      haze.style.transform = `translate3d(0,${(-v * .12).toFixed(1)}px,0)`;
+    }
+    drawBg(v);
+    if (!reduce){
+      drawStream(v, tip);
+      const ox = lineX(tip), oy = tip - target;
+      for (const F of frames){
+        const r = clamp((probe - F.anchor) / (vh * .44)), P = clamp((r - .04) / .9);
+        const st = P <= 0 ? 0 : P >= 1 ? 2 : 1;
+        if (st !== F.state){ F.state = st; F.el.dataset.s = st; }
+        if (st === 1){
+          if (Math.abs(P - F.lastP) > .0005 || F.src.tagName === 'VIDEO'){ F.lastP = P; drawMask(F, P); F.el.style.setProperty('--bl', ((1 - P) * 3).toFixed(2)); }
+          drawFlights(F, P, ox, oy);
+        }
+      }
+    }
+    bar.style.setProperty('--h', clamp((v - vh * .3) / (vh * .3)).toFixed(3));
+    let cur = 0, n = 0;
+    for (let i = 0; i < secs.length; i++) if (secs[i].top <= v + vh * .5){ cur = i; if (secs[i].isSlide) n++; }
+    const key = cur + ':' + n;
+    if (key !== lastKey){
+      lastKey = key;
+      curEl.textContent = pad(n);
+      labEl.textContent = secs[cur].el.dataset.en || '';
+    }
+  }
+
+  let v = window.scrollY, target = v, running = false;
+  function frame(){
+    const diff = target - v;
+    v = Math.abs(diff) < .4 ? target : v + diff * .16;
+    render(v);
+    if (v !== target) requestAnimationFrame(frame); else running = false;
+  }
+  function onScroll(){
+    target = window.scrollY;
+    if (reduce){ v = target; render(v); return; }
+    if (!running){ running = true; requestAnimationFrame(frame); }
+  }
+  function rebuild(){ measure(); ready = true; v = target = window.scrollY; render(v); }
+
+  function setMood(m, save){
+    mood = m;
+    root.dataset.mood = m;
+    root.style.removeProperty('--haze-a'); root.style.removeProperty('--haze-b');
+    lastHue = -1;
+    document.querySelectorAll('.moods button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mood === m)));
+    if (save) try { localStorage.setItem('gl-mood', m); } catch (e) {}
+    ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#121211';
+    sprInk = makeSprite(ink);
+    if (ready) render(v);
+  }
+  document.querySelectorAll('.moods button').forEach(b => b.addEventListener('click', () => setMood(b.dataset.mood, true)));
+
+  /* videos play only while they are near the screen */
+  const vids = [...document.querySelectorAll('video.src')];
+  if (vids.length && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const vd = e.target;
+      if (e.isIntersecting){ vd.preload = 'auto'; const p = vd.play(); if (p && p.catch) p.catch(() => {}); }
+      else vd.pause();
+    }), {rootMargin: '25% 0px'});
+    vids.forEach(vd => io.observe(vd));
+  }
+
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', rebuild);
+  addEventListener('load', rebuild);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+  setMood(mood, false);
+  rebuild();
+
+  /* ---------- present it: arrows / space step section to section, 1-4 switch colour ---------- */
+  function go(dir){
+    const y = window.scrollY;
+    let cur = 0, best = Infinity;
+    secs.forEach((s, i) => { const dd = Math.abs(s.top - y); if (dd < best){ best = dd; cur = i; } });
+    const t = clamp(cur + dir, 0, secs.length - 1);
+    window.scrollTo({top: secs[t].top, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const names = Object.keys(MOODS);
+    if (e.key >= '1' && e.key <= '4'){ setMood(names[+e.key - 1], true); return; }
+    if (e.target && e.target.closest && e.target.closest('button') && e.key === ' ') return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)){ e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)){ e.preventDefault(); go(-1); }
+  });
+};
+
+/* The texts and which stations show come straight from the deck the editor saved in Drive,
+   so a save shows on the next page load. Media come from the built files in content.js
+   (a new clip appears once the build has encoded it). If Drive does not answer in time,
+   the copy in content.js is used. */
+(() => {
+  const BRIDGE = 'https://script.google.com/macros/s/AKfycbzJk_3_shw6WZ_YB0Q6ifWN1RvMhU8s_fXExFSJ24vySuQEKb6C_y_eKrxB4VFFG-7dqw/exec';
+  let started = false;
+  const go = deck => {
+    if (started) return;
+    started = true;
+    if (deck) window.DECK = deck;
+    startDeck();
+    if (document.readyState === 'complete') setTimeout(() => dispatchEvent(new Event('resize')), 0);  // re-measure once, as the load event already passed
+  };
+  const built = Object.fromEntries((window.DECK || []).map(s => [s.id, s]));
+  const merge = saved => saved.map(st => {
+    const s = Object.assign({}, st), b = built[s.id];
+    if (s.mediaRemoved) delete s.media;
+    else if (b && b.media){ s.media = b.media; if (!s.arLocked && b.ar) s.ar = b.ar; }
+    delete s.mediaRemoved;
+    return s;
+  });
+  const timer = setTimeout(() => go(null), 4000);
+  let ctl = null;
+  try { ctl = new AbortController(); setTimeout(() => ctl.abort(), 4000); } catch (e) {}
+  fetch(BRIDGE + '?action=deck&t=' + Date.now(), ctl ? {signal: ctl.signal} : undefined)
+    .then(r => r.json())
+    .then(j => { clearTimeout(timer); go(Array.isArray(j && j.deck) && j.deck.length ? merge(j.deck) : null); })
+    .catch(() => { clearTimeout(timer); go(null); });
+})();
+</script>
+</body>
+</html>

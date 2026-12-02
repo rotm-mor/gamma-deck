@@ -1,0 +1,48 @@
+name: Build deck from Drive
+
+# Watches the deck saved by the online editor (in Google Drive) and publishes every
+# change within about a minute. Each run watches for ~55 minutes, then starts the
+# next run itself; the schedule only restarts the chain if it ever stops.
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deck]
+  schedule:
+    - cron: "*/10 * * * *"   # restarts the watch within ten minutes if the chain ever stops
+
+concurrency:
+  group: deck
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+jobs:
+  build:
+    if: github.repository == 'rotm-mor/gamma-deck'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet imageio-ffmpeg pillow
+      - name: Watch the deck in Drive and publish changes
+        env:
+          APPS_URL: ${{ secrets.APPS_URL }}
+          APPS_KEY: ${{ secrets.APPS_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "deck-bot"
+          git config user.email "deck-bot@users.noreply.github.com"
+          python .github/scripts/sync_deck.py --watch 3300
+      - name: Start the next watch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deck.yml --ref main -R ${{ github.repository }}
