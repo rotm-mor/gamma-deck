@@ -88,6 +88,34 @@ window.DECK = [
     }
   },
   {
+    "id": "laylalavan26",
+    "hidden": false,
+    "en": "Interactive Installation",
+    "he": [
+      "מיצג אינטרקטיבי",
+      "לילה לבן תל אביב"
+    ],
+    "lx": 38,
+    "side": "l",
+    "mode": "hug",
+    "ar": 0.75,
+    "project": "לילה לבן 2026",
+    "year": 2026,
+    "media": {
+      "type": "video",
+      "src": "media/laylalavan26.mp4",
+      "poster": "media/laylalavan26.jpg"
+    },
+    "body": "מיצג אינטרקטיבי המשלב בינה מלאכותית, הקרנה בעזרת מיפוי אדריכלי, אנימציה תלת מימדית ועיבןד תמןנה בזמן אמת. עבודה שמגיבה למי שעומד מולה. התנועה, המגע והקול של הקהל הם חומר הגלם.",
+    "source": {
+      "path": "_NotPartys/Layla Lavan 26/20260625_231535.mp4",
+      "rotate": 0
+    },
+    "kind": "event",
+    "place": "תל אביב",
+    "client": "עיריית תל אביב"
+  },
+  {
     "id": "laylalavan25",
     "hidden": true,
     "kind": "event",
@@ -144,28 +172,35 @@ window.DECK = [
     }
   },
   {
-    "id": "malon",
-    "hidden": true,
-    "kind": "event",
-    "client": "Malon Pere",
+    "id": "leaves",
+    "hidden": false,
+    "en": "Motion Design",
     "he": [
-      "מסיבה",
-      "בין העצים"
+      "פרסומת אינטרקטיבית",
+      "תנועה"
     ],
-    "year": 2026,
     "lx": 62,
     "side": "r",
     "mode": "hug",
     "ar": 0.75,
+    "project": "Leaves",
+    "year": 2026,
+    "body": "אירוע פופ אפ של חברת LEAVES קוסמטיקה, פרסומת אינטרקטיבית שמותקנת במקום, המגיבה לתנועת העוברים ושבים. טקסטורות, טיפוגרפיה וצבעים בשפה הגרפית של המותג.",
+    "source": {
+      "driveId": "13Dr1OaoGnr5fWWSbnc_W-_F-HLmsBNbB",
+      "name": "20260513_180409_1.mp4",
+      "type": "video",
+      "rotate": 0,
+      "start": 0,
+      "length": 12
+    },
+    "kind": "event",
+    "client": "LEAVES",
+    "place": "ביג פאשן גלילות",
     "media": {
       "type": "video",
-      "src": "media/malon.mp4",
-      "poster": "media/malon.jpg"
-    },
-    "body": "הקרנה על עצים חיים. העלווה הופכת למסך והגן כולו לרחבה.",
-    "source": {
-      "path": "_NotPartys/Malon Pere/20260601_005640.mp4",
-      "rotate": 0
+      "src": "media/leaves.mp4",
+      "poster": "media/leaves.jpg"
     }
   },
   {
@@ -184,29 +219,62 @@ window.DECK = [
     "body": "פיתוח ובימוי מעטפת תוכן מלאה לאירוע, משלב הסרטים והפריסטים ועד לתוכן החי על המסכים והחוויה הבימתית כולה."
   },
   {
-    "id": "kipa",
+    "id": "metalpress",
     "hidden": false,
-    "kind": "event",
-    "client": "Kippa ",
+    "en": "Touch Interface",
     "he": [
-      "חוויה אימרסיבית",
-      "מיפוי 360 על מבנה כיפתי"
+      "ממשק ",
+      "כנס בנייה ותשתיות"
     ],
-    "year": 2026,
-    "lx": 50,
+    "lx": 38,
     "side": "l",
     "mode": "hug",
     "ar": 0.75,
+    "project": "MetalPress",
+    "client": "MetalPress",
+    "year": 2025,
     "media": {
       "type": "video",
-      "src": "media/kipa.mp4",
-      "poster": "media/kipa.jpg"
+      "src": "media/metalpress.mp4",
+      "poster": "media/metalpress.jpg"
     },
+    "body": "עמדות ומסכים אינטראקטיביים לכנס תשתיות, פיתוח ממשק לכנס, איסוף לידים והזמנת המבקרים לחוויה אינטרקטיבית בביתן, בשילוב עם מיפוי ותוכן למסכים עוטפים לחוויה כוללת בביתן. ",
     "source": {
-      "path": "_NotPartys/Kipa Dome/20260705_214837.mp4",
+      "path": "_NotPartys/MetalPress/20251126_102901.mp4",
       "rotate": 0
     },
-    "body": "בעזרת ריבוי מקרנים, מיפוי 360 לחוויה עוטפת ייחודית."
+    "kind": "event",
+    "place": "גני התערוכה "
+  },
+  {
+    "id": "wedding",
+    "hidden": false,
+    "kind": "event",
+    "client": "",
+    "he": [
+      "",
+      "מיפוי אדריכלי "
+    ],
+    "year": 2024,
+    "lx": 38,
+    "side": "l",
+    "mode": "hug",
+    "ar": 0.75,
+    "source": {
+      "driveId": "17LOScjZVVF0Lszel5cbl8Vl-0Z87hzar",
+      "name": "VID_20240913_015519.mp4",
+      "type": "video",
+      "rotate": 0,
+      "start": 0,
+      "length": 12
+    },
+    "place": "",
+    "body": "מיפוי אדריכלי בעזרת מקרנים, בניית מודל, אנימציה ושפה גרפית מותאמת בדיוק מירבי למבנה, ובהתאם לאופי האירוע.",
+    "media": {
+      "type": "video",
+      "src": "media/wedding.mp4",
+      "poster": "media/wedding.jpg"
+    }
   },
   {
     "id": "kadoori",
@@ -234,27 +302,29 @@ window.DECK = [
     }
   },
   {
-    "id": "wedding",
-    "hidden": false,
+    "id": "malon",
+    "hidden": true,
     "kind": "event",
-    "client": "",
+    "client": "Malon Pere",
     "he": [
-      "",
-      "מיפוי אדריכלי "
+      "מסיבה",
+      "בין העצים"
     ],
-    "year": 2024,
-    "lx": 38,
-    "side": "l",
+    "year": 2026,
+    "lx": 62,
+    "side": "r",
     "mode": "hug",
     "ar": 0.75,
     "media": {
       "type": "video",
-      "src": "media/wedding.mp4",
-      "poster": "media/wedding.jpg"
+      "src": "media/malon.mp4",
+      "poster": "media/malon.jpg"
     },
-    "source": null,
-    "place": "",
-    "body": "מיפוי אדריכלי בעזרת מקרנים, בניית מודל, אנימציה ושפה גרפית מותאמת בדיוק מירבי למבנה, ובהתאם לאופי האירוע."
+    "body": "הקרנה על עצים חיים. העלווה הופכת למסך והגן כולו לרחבה.",
+    "source": {
+      "path": "_NotPartys/Malon Pere/20260601_005640.mp4",
+      "rotate": 0
+    }
   },
   {
     "id": "wildhorses",
@@ -309,64 +379,29 @@ window.DECK = [
     }
   },
   {
-    "id": "laylalavan26",
+    "id": "kipa",
     "hidden": false,
-    "en": "Interactive Installation",
+    "kind": "event",
+    "client": "Kippa ",
     "he": [
-      "מיצג אינטרקטיבי",
-      "לילה לבן תל אביב"
+      "חוויה אימרסיבית",
+      "מיפוי 360 על מבנה כיפתי"
     ],
-    "lx": 38,
+    "year": 2026,
+    "lx": 50,
     "side": "l",
     "mode": "hug",
     "ar": 0.75,
-    "project": "לילה לבן 2026",
-    "year": 2026,
     "media": {
       "type": "video",
-      "src": "media/laylalavan26.mp4",
-      "poster": "media/laylalavan26.jpg"
+      "src": "media/kipa.mp4",
+      "poster": "media/kipa.jpg"
     },
-    "body": "מיצג אינטרקטיבי המשלב בינה מלאכותית, הקרנה בעזרת מיפוי אדריכלי, אנימציה תלת מימדית ועיבןד תמןנה בזמן אמת. עבודה שמגיבה למי שעומד מולה. התנועה, המגע והקול של הקהל הם חומר הגלם.",
     "source": {
-      "path": "_NotPartys/Layla Lavan 26/20260625_231535.mp4",
+      "path": "_NotPartys/Kipa Dome/20260705_214837.mp4",
       "rotate": 0
     },
-    "kind": "event",
-    "place": "תל אביב",
-    "client": "עיריית תל אביב"
-  },
-  {
-    "id": "leaves",
-    "hidden": false,
-    "en": "Motion Design",
-    "he": [
-      "פרסומת אינטרקטיבית",
-      "תנועה"
-    ],
-    "lx": 62,
-    "side": "r",
-    "mode": "hug",
-    "ar": 0.75,
-    "project": "Leaves",
-    "year": 2026,
-    "body": "אירוע פופ אפ של חברת LEAVES קוסמטיקה, פרסומת אינטרקטיבית שמותקנת במקום, המגיבה לתנועת העוברים ושבים. טקסטורות, טיפוגרפיה וצבעים בשפה הגרפית של המותג.",
-    "source": {
-      "driveId": "13Dr1OaoGnr5fWWSbnc_W-_F-HLmsBNbB",
-      "name": "20260513_180409_1.mp4",
-      "type": "video",
-      "rotate": 0,
-      "start": 0,
-      "length": 12
-    },
-    "kind": "event",
-    "client": "LEAVES",
-    "place": "ביג פאשן גלילות",
-    "media": {
-      "type": "video",
-      "src": "media/leaves.mp4",
-      "poster": "media/leaves.jpg"
-    }
+    "body": "בעזרת ריבוי מקרנים, מיפוי 360 לחוויה עוטפת ייחודית."
   },
   {
     "id": "station15",
@@ -498,34 +533,6 @@ window.DECK = [
       "path": "_NotPartys/Soho House/20260522_022651.mp4",
       "rotate": 0
     }
-  },
-  {
-    "id": "metalpress",
-    "hidden": false,
-    "en": "Touch Interface",
-    "he": [
-      "ממשק ",
-      "כנס בנייה ותשתיות"
-    ],
-    "lx": 38,
-    "side": "l",
-    "mode": "hug",
-    "ar": 0.75,
-    "project": "MetalPress",
-    "client": "MetalPress",
-    "year": 2025,
-    "media": {
-      "type": "video",
-      "src": "media/metalpress.mp4",
-      "poster": "media/metalpress.jpg"
-    },
-    "body": "עמדות ומסכים אינטראקטיביים לכנס תשתיות, פיתוח ממשק לכנס, איסוף לידים והזמנת המבקרים לחוויה אינטרקטיבית בביתן, בשילוב עם מיפוי ותוכן למסכים עוטפים לחוויה כוללת בביתן. ",
-    "source": {
-      "path": "_NotPartys/MetalPress/20251126_102901.mp4",
-      "rotate": 0
-    },
-    "kind": "event",
-    "place": "גני התערוכה "
   },
   {
     "id": "station21",
