@@ -116,31 +116,6 @@ window.DECK = [
     "client": "עיריית תל אביב"
   },
   {
-    "id": "laylalavan25",
-    "hidden": true,
-    "kind": "event",
-    "client": "לילה לבן",
-    "he": [
-      "לילה לבן",
-      "2025"
-    ],
-    "year": 2025,
-    "lx": 50,
-    "side": "r",
-    "mode": "far",
-    "ar": 1.78,
-    "media": {
-      "type": "video",
-      "src": "media/laylalavan25.mp4",
-      "poster": "media/laylalavan25.jpg"
-    },
-    "body": "מיפוי חזית של בניין שלם במרכז תל אביב, עם תוכן שנבנה לכל חלון ולכל קיר.",
-    "source": {
-      "path": "_NotPartys/Layla Lavan/20250828_223856.mp4",
-      "rotate": 0
-    }
-  },
-  {
     "id": "discont",
     "hidden": false,
     "kind": "event",
@@ -447,6 +422,31 @@ window.DECK = [
       "type": "video",
       "src": "media/matana.mp4",
       "poster": "media/matana.jpg"
+    }
+  },
+  {
+    "id": "laylalavan25",
+    "hidden": true,
+    "kind": "event",
+    "client": "לילה לבן",
+    "he": [
+      "לילה לבן",
+      "2025"
+    ],
+    "year": 2025,
+    "lx": 50,
+    "side": "r",
+    "mode": "far",
+    "ar": 1.78,
+    "media": {
+      "type": "video",
+      "src": "media/laylalavan25.mp4",
+      "poster": "media/laylalavan25.jpg"
+    },
+    "body": "מיפוי חזית של בניין שלם במרכז תל אביב, עם תוכן שנבנה לכל חלון ולכל קיר.",
+    "source": {
+      "path": "_NotPartys/Layla Lavan/20250828_223856.mp4",
+      "rotate": 0
     }
   },
   {
