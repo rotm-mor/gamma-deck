@@ -174,8 +174,9 @@ window.DECK = [
     "place": "ביג פאשן גלילות",
     "media": {
       "type": "video",
-      "src": "media/leaves.mp4",
-      "poster": "media/leaves.jpg"
+      "src": "media/leaves-7d264a69.mp4",
+      "poster": "media/leaves-7d264a69.jpg",
+      "from": "13Dr1OaoGnr5fWWSbnc_W-_F-HLmsBNbB|0|0|12"
     }
   },
   {
