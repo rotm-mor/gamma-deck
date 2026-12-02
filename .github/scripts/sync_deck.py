@@ -167,6 +167,10 @@ def watch(seconds, every=30):
     end = time.time() + seconds
     while time.time() < end:
         try:
+            try:  # start from the latest commit, so changes pushed meanwhile are never built over
+                git("pull", "--rebase", "origin", "main")
+            except subprocess.CalledProcessError as e:
+                print(f"pull failed: {e.stderr or e}", flush=True)
             if main():
                 publish()
         except SystemExit as e:

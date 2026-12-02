@@ -232,7 +232,7 @@ window.DECK = [
     "lx": 62,
     "side": "r",
     "mode": "hug",
-    "ar": 1.78,
+    "ar": 0.75,
     "project": "Lucid Dreams",
     "year": 2025,
     "body": "מיצג אינטרקטיבי בתערוכת Lucid Dream ביפו, \nמערה בתוך עולם תת קרקעי, המגיבה לתנועה ומאפשרת לצופה לקחת חלק בתערוכה. ",
@@ -248,8 +248,9 @@ window.DECK = [
     "place": "יפו העתיקה",
     "media": {
       "type": "video",
-      "src": "media/lucid.mp4",
-      "poster": "media/lucid.jpg"
+      "src": "media/lucid-577fd632.mp4",
+      "poster": "media/lucid-577fd632.jpg",
+      "from": "1WoZeWGhWkl20eiCUrcWR_zxVbdJKxcZ4|0|0|12"
     }
   },
   {
@@ -278,8 +279,9 @@ window.DECK = [
     "body": "מיפוי אדריכלי בעזרת מקרנים, בניית מודל, אנימציה ושפה גרפית מותאמת בדיוק מירבי למבנה, ובהתאם לאופי האירוע.",
     "media": {
       "type": "video",
-      "src": "media/wedding.mp4",
-      "poster": "media/wedding.jpg"
+      "src": "media/wedding-913ebae0.mp4",
+      "poster": "media/wedding-913ebae0.jpg",
+      "from": "17LOScjZVVF0Lszel5cbl8Vl-0Z87hzar|0|0|12"
     }
   },
   {
@@ -334,8 +336,9 @@ window.DECK = [
     "place": "תדר",
     "media": {
       "type": "video",
-      "src": "media/teder.mp4",
-      "poster": "media/teder.jpg"
+      "src": "media/teder-4c091a8d.mp4",
+      "poster": "media/teder-4c091a8d.jpg",
+      "from": "1Ll3_qLtBQX_4iKU61vGoBhYEY1YRebJB|0|0|12"
     }
   },
   {
@@ -391,8 +394,9 @@ window.DECK = [
     "place": "ירושלים",
     "media": {
       "type": "video",
-      "src": "media/kesem.mp4",
-      "poster": "media/kesem.jpg"
+      "src": "media/kesem-1bd25b91.mp4",
+      "poster": "media/kesem-1bd25b91.jpg",
+      "from": "1yvaoD0PES3Oh19AhtbCMulQ7HCBZ94My|0|0|4"
     }
   },
   {
@@ -406,7 +410,7 @@ window.DECK = [
     "lx": 50,
     "side": "r",
     "mode": "far",
-    "ar": 0.75,
+    "ar": 1.78,
     "project": "",
     "year": 2025,
     "body": "מיפוי בעזרת מקרנים, רכס הרים באירוע יוקרתי במדבר, תוכן אבסטרקטי העוטף את האירוע ומעניק תחושה ייחודית וחוויה בלתי נשכחת.",
@@ -419,9 +423,9 @@ window.DECK = [
       "length": 0
     },
     "media": {
-      "type": "video",
-      "src": "media/matana.mp4",
-      "poster": "media/matana.jpg"
+      "type": "image",
+      "src": "media/matana-5d8f97fb.jpg",
+      "from": "1mAOoVcj1AgXp5vphZBma9pvMh1SMIAa6|0|0|12"
     }
   },
   {
