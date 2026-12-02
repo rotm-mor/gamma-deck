@@ -35,7 +35,7 @@ def probe(ff, path):
     rot = re.search(r"rotation of (-?[\d.]+)", info)
     if rot and abs(round(float(rot[1]))) % 180 == 90:
         w, h = h, w
-    return w, h, ("arib-std-b67" in info or "smpte2084" in info)
+    return w, h, ("smpte2084" if "smpte2084" in info else "arib-std-b67" if "arib-std-b67" in info else "")
 
 
 def choice(src):
@@ -56,16 +56,29 @@ def encode(ff, src_file, sid, src, is_video):
     tag = hashlib.sha1(choice(src).encode()).hexdigest()[:8]
     if is_video:
         _, _, hdr = probe(ff, src_file)
-        tone = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
-                "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,") if hdr else ""
         name = f"{sid}-{tag}"
         mp4, jpg = os.path.join(MEDIA, name + ".mp4"), os.path.join(MEDIA, name + ".jpg")
-        subprocess.run([ff, "-nostdin", "-loglevel", "error", "-y", "-ss", f"{float(src.get('start') or 0):.2f}", "-i", src_file,
-                        "-an", "-t", f"{float(src.get('length') or 12):.2f}",
-                        "-vf", tone + rf + "fps=30,scale='if(gt(iw,ih),1280,720)':-2:flags=lanczos,format=yuv420p",
-                        "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "3000k", "-bufsize", "6000k",
-                        "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
-                        "-colorspace", "bt709", "-movflags", "+faststart", mp4], check=True)
+        base = rf + "fps=30,scale='if(gt(iw,ih),1280,720)':-2:flags=lanczos,format=yuv420p"
+        # phone HDR (HLG / PQ) is tone-mapped to normal colours. The input colours are stamped on the frames,
+        # because some clips are tagged HDR without primaries/matrix and zscale then finds "no path between
+        # colorspaces"; if tone mapping still fails, the clip is encoded as is rather than dropped
+        tries = []
+        if hdr:
+            tries.append(f"setparams=color_primaries=bt2020:colorspace=bt2020nc:color_trc={hdr}:range=tv,"
+                         "zscale=t=linear:npl=203,format=gbrpf32le,"
+                         "zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p," + base)
+        tries.append(base)
+        for k, vf in enumerate(tries):
+            r = subprocess.run([ff, "-nostdin", "-loglevel", "error", "-y", "-ss", f"{float(src.get('start') or 0):.2f}", "-i", src_file,
+                                "-an", "-t", f"{float(src.get('length') or 12):.2f}", "-vf", vf,
+                                "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "3000k", "-bufsize", "6000k",
+                                "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
+                                "-colorspace", "bt709", "-movflags", "+faststart", mp4], capture_output=True, text=True, errors="ignore")
+            if r.returncode == 0:
+                break
+            print(f"{sid}: encode attempt {k + 1} failed: {r.stderr.strip()[-400:]}", flush=True)
+        else:
+            raise RuntimeError(f"{sid}: every encode attempt failed")
         subprocess.run([ff, "-nostdin", "-loglevel", "error", "-y", "-i", mp4, "-frames:v", "1", "-q:v", "4", jpg], check=True)
         w, h, _ = probe(ff, mp4)
         media = {"type": "video", "src": f"media/{name}.mp4", "poster": f"media/{name}.jpg"}
