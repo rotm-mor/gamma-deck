@@ -240,6 +240,14 @@ body{
   .slide .tick{display:block;left:auto;right:calc(-1*var(--gut));transform-origin:right center}
   .from-left,.from-far{--cr:-4%;--cl:calc((1 - var(--p,1))*104% - 4%);--tx:calc((1 - var(--p,1))*28px)}
   .meta{gap:22px}
+  /* the line runs down the right edge or the left edge, and crosses over between stations;
+     on a left-edge station everything sits against the left line and opens rightward out of it */
+  .bar{padding-left:calc(22px + var(--gut))}
+  .moods{left:calc(22px + var(--gut))}
+  .slide.m-l .cell{padding:0 20px 0 calc(22px + var(--gut))}
+  .slide.m-l .tick{right:auto;left:calc(-1*var(--gut));transform-origin:left center}
+  .slide.m-l .media{margin-inline-start:auto}
+  .slide.m-l .from-left,.slide.m-l .from-right,.slide.m-l .from-far{--cl:-4%;--cr:calc((1 - var(--p,1))*104% - 4%);--tx:calc((1 - var(--p,1))*-28px)}
 }
 @media (prefers-reduced-motion:reduce){
   .rv{clip-path:none;transform:none}
@@ -330,6 +338,11 @@ const startDeck = () => {
   // a video takes its still as poster: media:{type:'video', src:'media/x.mp4', poster:'media/x.jpg'}
   // stations live in content.js (window.DECK); hidden ones are skipped
   const SLIDES = (window.DECK || []).filter(s => !s.hidden);
+  // on a phone the line keeps to one edge for one or two stations, then crosses to the other edge
+  const RUNS = [2, 1, 2, 2, 1, 1, 2, 1];
+  const mSide = [];
+  for (let i = 0, r = 0, side = 'r'; i < SLIDES.length; r++, side = side === 'r' ? 'l' : 'r')
+    for (let k = 0; k < RUNS[r % RUNS.length] && i < SLIDES.length; k++) mSide[i++] = side;
 
   const pad = n => String(n).padStart(2, '0');
   const deck = document.getElementById('deck');
@@ -354,7 +367,7 @@ const startDeck = () => {
     const fields = ev ? [['מקום', s.place], ['שנה', s.year]] : [['פרויקט', s.project], ['לקוח', s.client], ['שנה', s.year]];
     const meta = fields.filter(f => has(f[1])).map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
     const sec = document.createElement('section');
-    sec.className = `sec slide side-${s.side} ${far ? 'far' : 'hug'}`;
+    sec.className = `sec slide side-${s.side} ${far ? 'far' : 'hug'} m-${mSide[i]}`;
     sec.id = 's' + pad(n);
     sec.dataset.lx = s.lx;
     sec.dataset.en = s.kind === 'event' ? 'Event' : s.en;
@@ -502,7 +515,7 @@ const startDeck = () => {
     secs = [...document.querySelectorAll('.sec')].map(el => {
       const isSlide = el.classList.contains('slide');
       return {el, isSlide, top: el.offsetTop, h: el.offsetHeight,
-              x: Math.round(mobile && isSlide ? W - 22 : W * parseFloat(el.dataset.lx) / 100) + .5};
+              x: Math.round(mobile && isSlide ? (el.classList.contains('m-l') ? 22 : W - 22) : W * parseFloat(el.dataset.lx) / 100) + .5};
     });
     groups = [...document.querySelectorAll('.grp')].map(g => {
       const sec = g.closest('.sec');
